@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banners of Valdor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#dfe1d6; --surface:#eef0e7; --surface2:#d3d6c8; --ink:#1d2629; --ink-soft:#56615f;
+  --border:#b4b9a7; --accent:#2b5296; --accent-ink:#f4f6f0; --gold:#9a6d12; --good:#2f6b2a; --bad:#a3301f;
+  --focus:#c48a12; --shade:rgba(20,28,30,.55);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12181a; --surface:#1a2225; --surface2:#232d31; --ink:#e3e7dc; --ink-soft:#9aa59f;
+    --border:#34413f; --accent:#7ea3e3; --accent-ink:#0f1518; --gold:#d8b04f; --good:#86c26b; --bad:#ef7a62;
+    --focus:#e8c35a; --shade:rgba(0,0,0,.7); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12181a; --surface:#1a2225; --surface2:#232d31; --ink:#e3e7dc; --ink-soft:#9aa59f;
+  --border:#34413f; --accent:#7ea3e3; --accent-ink:#0f1518; --gold:#d8b04f; --good:#86c26b; --bad:#ef7a62;
+  --focus:#e8c35a; --shade:rgba(0,0,0,.7); color-scheme:dark;
+}
+html{height:100%; scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0; min-height:100%; background:var(--bg); color:var(--ink);
+  font-family:'Alegreya Sans','Segoe UI',system-ui,sans-serif; font-size:15px; line-height:1.4}
+h1,h2,h3,h4{font-family:'IM Fell English',Georgia,'Times New Roman',serif; font-weight:400; margin:0 0 .4em; line-height:1.15}
+button{font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--border);
+  border-radius:4px; padding:.38em .75em; cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink-soft)}
+button:disabled{opacity:.45; cursor:not-allowed}
+button.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700}
+:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+kbd{font-family:inherit; font-size:.78em; border:1px solid var(--border); border-bottom-width:2px;
+  border-radius:3px; padding:0 .35em; margin-left:.25em; color:var(--ink-soft); background:var(--surface2)}
+button.primary kbd{background:transparent; color:inherit; border-color:currentColor; opacity:.8}
+input[type=range]{width:100%; accent-color:var(--accent)}
+input[type=text]{font:inherit; padding:.4em .6em; border:1px solid var(--border); border-radius:4px;
+  background:var(--surface); color:var(--ink); width:100%}
+select{font:inherit; padding:.3em; border:1px solid var(--border); border-radius:4px; background:var(--surface); color:var(--ink)}
+.good{color:var(--good)} .bad{color:var(--bad)} .gold{color:var(--gold)} .soft{color:var(--ink-soft)}
+[hidden]{display:none !important}
+
+/* Title */
+#title{min-height:100vh; display:grid; place-items:center; padding:24px}
+.title-card{width:min(640px,100%)}
+.title-card h1{font-size:clamp(2.6rem,7vw,4.4rem); letter-spacing:.01em; margin-bottom:.05em}
+.title-card .sub{font-family:'IM Fell English',Georgia,serif; font-style:italic; font-size:1.2rem; color:var(--ink-soft); margin:0 0 1.6rem}
+.title-card .crest{display:block; margin-bottom:1rem}
+.field{margin:0 0 1rem}
+.field>label, .field>.lbl{display:block; font-weight:700; margin-bottom:.3rem}
+.diffs{display:flex; flex-wrap:wrap; gap:.4rem}
+.diffs label{border:1px solid var(--border); border-radius:4px; padding:.4rem .8rem; cursor:pointer; background:var(--surface)}
+.diffs input{position:absolute; opacity:0; pointer-events:none}
+.diffs label:has(input:checked){background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.diffs label:has(input:focus-visible){outline:2px solid var(--focus); outline-offset:2px}
+#customBox{border-left:3px solid var(--accent); padding:.6rem 0 .2rem 1rem; margin:0 0 1rem; background:transparent}
+.slider-row{margin-bottom:.8rem}
+.slider-row .top{display:flex; justify-content:space-between; gap:1rem}
+.slider-row output{font-weight:700}
+.diff-note{color:var(--ink-soft); margin:.4rem 0 0; min-height:1.4em}
+.title-actions{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.2rem}
+.title-actions button{padding:.6em 1.2em; font-size:1.05rem}
+.keys-note{color:var(--ink-soft); font-size:.9rem; margin-top:1.4rem}
+
+/* Game layout */
+#game{height:100vh; display:grid; grid-template-rows:auto 1fr}
+.topbar{display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:.5rem 1rem;
+  border-bottom:1px solid var(--border); background:var(--surface)}
+.brand{font-family:'IM Fell English',Georgia,serif; font-size:1.35rem}
+.stats{display:flex; gap:1.1rem; flex-wrap:wrap; align-items:baseline}
+.stats .st{white-space:nowrap}
+.stats .st b{font-size:1.05rem}
+.stats small{color:var(--ink-soft)}
+.actions{margin-left:auto; display:flex; gap:.4rem; flex-wrap:wrap}
+.layout{display:grid; grid-template-columns:minmax(0,1fr) 330px; min-height:0}
+.mapwrap{padding:12px; overflow:auto; display:flex; align-items:flex-start; justify-content:center; min-height:0}
+#map{width:100%; max-width:1100px; height:auto; aspect-ratio:32/22; border:1px solid var(--border); border-radius:3px;
+  box-shadow:0 2px 14px rgba(0,0,0,.18); cursor:pointer; display:block; touch-action:manipulation}
+.side{border-left:1px solid var(--border); background:var(--surface); padding:.9rem 1rem; overflow-y:auto; min-height:0}
+.side h3{font-size:1.3rem}
+.side h4{font-size:1.1rem; margin-top:1rem}
+.card{border:1px solid var(--border); border-radius:4px; padding:.6rem .7rem; margin-bottom:.7rem; background:var(--bg)}
+.unitline{display:flex; justify-content:space-between; gap:.5rem; font-size:.92rem; padding:.1rem 0}
+.btnrow{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.5rem}
+#log{list-style:none; padding:0; margin:0; font-size:.88rem}
+#log li{padding:.25rem 0; border-bottom:1px solid var(--border)}
+#log li .t{color:var(--ink-soft); margin-right:.3em}
+.bar{height:6px; background:var(--surface2); border-radius:3px; overflow:hidden; margin:.15rem 0 .35rem}
+.bar>i{display:block; height:100%; background:var(--accent)}
+.bar.happy>i{background:var(--good)}
+.bar.rel>i{background:var(--gold)}
+
+/* Modal */
+#modal{position:fixed; inset:0; background:var(--shade); display:grid; place-items:center; z-index:50;
+  padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.mcard{background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:6px;
+  width:min(620px,100%); max-height:100%; overflow-y:auto; padding:1.3rem 1.4rem; box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mcard.wide{width:min(1000px,100%)}
+.mcard h2{font-size:1.75rem}
+.mhead{display:flex; align-items:center; gap:.8rem; margin-bottom:.6rem}
+.mhead h2{margin:0}
+.mhead .x{margin-left:auto}
+.mbody p{margin:.2rem 0 .8rem; max-width:68ch}
+.fx{color:var(--gold); font-weight:700}
+.choices{display:flex; flex-direction:column; gap:.45rem; margin-top:.8rem}
+.choice{text-align:left; padding:.6em .8em}
+.choice kbd{margin:0 .5em 0 0}
+.badge{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; flex:none;
+  font-family:'IM Fell English',Georgia,serif; font-size:1.2rem; color:#fff}
+.npcline{display:flex; gap:.7rem; align-items:center; margin-bottom:.8rem}
+.npcline .who{font-weight:700}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:1rem}
+.sec{margin-bottom:1rem}
+.sec h3{font-size:1.25rem; border-bottom:1px solid var(--border); padding-bottom:.2rem}
+table{border-collapse:collapse; width:100%; font-size:.92rem}
+th,td{text-align:left; padding:.3rem .4rem; border-bottom:1px solid var(--border); vertical-align:middle}
+th{color:var(--ink-soft); font-weight:500}
+td.num,th.num{text-align:right}
+.tbl-wrap{overflow-x:auto}
+.mini{font-size:.82rem; padding:.2em .5em}
+.bld{display:grid; grid-template-columns:1fr auto; gap:.2rem .6rem; align-items:center; padding:.35rem 0; border-bottom:1px solid var(--border)}
+.bld .d{grid-column:1/-1; font-size:.85rem; color:var(--ink-soft)}
+.pips{letter-spacing:.15em; color:var(--gold)}
+#toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%);
+  background:var(--ink); color:var(--bg); padding:.5rem 1rem; border-radius:4px; z-index:80; font-weight:500}
+
+/* Battle */
+#battle{position:fixed; inset:0; background:var(--bg); z-index:40; overflow:auto;
+  padding:max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px))}
+.bwrap{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:12px; max-width:1240px; margin:0 auto; min-height:100%}
+.bhead{display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; margin-bottom:.4rem}
+.bhead h2{font-size:1.6rem; margin:0}
+#bcv{width:100%; height:auto; aspect-ratio:14/10; border:1px solid var(--border); border-radius:3px; display:block; cursor:pointer; touch-action:manipulation}
+.bhint{color:var(--ink-soft); font-size:.88rem; margin-top:.4rem}
+.bside{background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:.8rem; display:flex; flex-direction:column; gap:.6rem; min-height:0}
+#bLog{list-style:none; padding:0; margin:0; font-size:.85rem; overflow-y:auto; max-height:40vh}
+#bLog li{padding:.2rem 0; border-bottom:1px solid var(--border)}
+.bbtns{display:grid; grid-template-columns:1fr 1fr; gap:.35rem}
+.turnflag{font-weight:700}
+
+@media (max-width: 900px){
+  #game{height:auto; min-height:100vh}
+  .layout{grid-template-columns:1fr}
+  .side{border-left:0; border-top:1px solid var(--border)}
+  .bwrap{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+
+<div id="title">
+  <div class="title-card">
+    <svg class="crest" width="56" height="64" viewBox="0 0 56 64" aria-hidden="true">
+      <path d="M4 4h48v26c0 16-12 25-24 30C16 55 4 46 4 30z" fill="var(--accent)" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M28 12v40M14 26h28" stroke="var(--gold)" stroke-width="4"/>
+    </svg>
+    <h1>Banners of Valdor</h1>
+    <p class="sub">Grow your town, raise an army, and unite a fractured province.</p>
+
+    <div class="field">
+      <label for="tName">Name of your ruler</label>
+      <input id="tName" type="text" value="Aldric Thorne" maxlength="28">
+    </div>
+    <div class="field">
+      <span class="lbl" id="diffLbl">Game mode</span>
+      <div class="diffs" role="radiogroup" aria-labelledby="diffLbl">
+        <label><input type="radio" name="diff" value="easy">Easy</label>
+        <label><input type="radio" name="diff" value="normal" checked>Normal</label>
+        <label><input type="radio" name="diff" value="hard">Hard</label>
+        <label><input type="radio" name="diff" value="custom">Custom</label>
+      </div>
+      <p class="diff-note" id="diffNote"></p>
+    </div>
+    <div id="customBox" hidden>
+      <div class="slider-row"><div class="top"><label for="cGold">Starting gold</label><output id="oGold"></output></div>
+        <input id="cGold" type="range" min="0" max="20000" step="100" value="1000"></div>
+      <div class="slider-row"><div class="top"><label for="cTroops">Starting troops (companies of soldiers)</label><output id="oTroops"></output></div>
+        <input id="cTroops" type="range" min="0" max="12" step="1" value="4"></div>
+      <div class="slider-row"><div class="top"><label for="cEcon">Home town economy</label><output id="oEcon"></output></div>
+        <input id="cEcon" type="range" min="1" max="10" step="1" value="4"></div>
+      <div class="slider-row"><div class="top"><label for="cRival">Rival lords</label>
+        <select id="cRival"><option value="easy">Timid</option><option value="normal" selected>Determined</option><option value="hard">Ruthless</option></select></div></div>
+    </div>
+    <div class="title-actions">
+      <button class="primary" id="btnStart">Begin campaign</button>
+      <button id="btnContinue" hidden>Continue saved game</button>
+    </div>
+    <p class="keys-note">Mouse: click an army, then click where it should march. Keyboard: arrow keys march, Tab picks the next army, C opens a city, E ends the month, H shows every control.</p>
+  </div>
+</div>
+
+<div id="game" hidden>
+  <header class="topbar">
+    <div class="brand">Banners of Valdor</div>
+    <div class="stats">
+      <span class="st" id="sDate"></span>
+      <span class="st">Gold <b class="gold" id="sGold"></b> <small id="sGoldF"></small></span>
+      <span class="st">Food <b id="sFood"></b> <small id="sFoodF"></small></span>
+      <span class="st">Troop morale <b id="sMorale"></b></span>
+    </div>
+    <div class="actions">
+      <button id="bKingdom">Kingdom<kbd>K</kbd></button>
+      <button id="bHelp">Help<kbd>H</kbd></button>
+      <button id="bMenu">Menu</button>
+      <button id="bEnd" class="primary">End month<kbd>E</kbd></button>
+    </div>
+  </header>
+  <main class="layout">
+    <div class="mapwrap"><canvas id="map" aria-label="Map of the province of Valdor"></canvas></div>
+    <aside class="side">
+      <div id="selInfo"></div>
+      <div id="hoverInfo"></div>
+      <h4>Chronicle</h4>
+      <ol id="log"></ol>
+    </aside>
+  </main>
+</div>
+
+<div id="modal" hidden></div>
+
+<div id="battle" hidden>
+  <div class="bwrap">
+    <div>
+      <div class="bhead"><h2 id="bTitle">Battle</h2><span id="bRound" class="soft"></span><span id="bTurn" class="turnflag"></span></div>
+      <canvas id="bcv" aria-label="Battlefield"></canvas>
+      <p class="bhint">Click a company, then click a highlighted square to move or a red-ringed enemy to attack. Arrow keys step the selected company; stepping into an enemy attacks it.</p>
+    </div>
+    <aside class="bside">
+      <div id="bUnit"></div>
+      <div class="bbtns">
+        <button id="bbNext">Next company<kbd>Tab</kbd></button>
+        <button id="bbWait">Done with it<kbd>Space</kbd></button>
+        <button id="bbFire">Shoot nearest<kbd>F</kbd></button>
+        <button id="bbHeal">Heal<kbd>L</kbd></button>
+        <button id="bbAuto">Auto-resolve<kbd>A</kbd></button>
+        <button id="bbRetreat">Retreat<kbd>R</kbd></button>
+        <button id="bbEnd" class="primary" style="grid-column:1/-1">End round<kbd>Enter</kbd></button>
+      </div>
+      <h4 style="margin:0">Battle log</h4>
+      <ol id="bLog"></ol>
+    </aside>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script>
+'use strict';
+/* =========================================================
+   CONSTANTS
+   ========================================================= */
+const MW=32, MH=22, TS=32, MAPW=MW*TS, MAPH=MH*TS;
+const T={PLAIN:0,FOREST:1,HILL:2,MOUNT:3,WATER:4,SWAMP:5};
+const TNAME=['Plains','Forest','Hills','Mountains','Water','Swamp'];
+const TCOST=[3,5,5,9,Infinity,6];
+const DIR4=[[1,0],[-1,0],[0,1],[0,-1]];
+const DIR8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SAVE_KEY='banners-of-valdor-save-v1';
+
+const FAC={
+  player:{name:'Your realm',color:'#2f5fa8'},
+  iron:{name:'The Iron Pact',color:'#a8322a'},
+  dusk:{name:'The Duskmoor Reavers',color:'#6b3fa0'},
+  free:{name:'Free city',color:'#7d776b'},
+  beast:{name:'Wild beasts',color:'#3f4a22'}
+};
+
+const UT={
+  militia:{name:'Militia',abbr:'MIL',atk:3,def:2,mv:3,rng:1,men:20,hp:1,cost:60,up:4,shape:'sq',req:null,desc:'Cheap levies. Better than nothing.'},
+  spear:{name:'Spearmen',abbr:'SPR',atk:4,def:4,mv:3,rng:1,men:20,hp:1,cost:100,up:6,shape:'sq',anti:true,req:['barracks',1],desc:'Steady line troops, deadly against cavalry.'},
+  sword:{name:'Swordsmen',abbr:'SWD',atk:6,def:4,mv:3,rng:1,men:20,hp:1,cost:140,up:8,shape:'sq',req:['barracks',1],desc:'Hard-hitting infantry.'},
+  archer:{name:'Archers',abbr:'ARC',atk:4,def:2,mv:3,rng:4,men:20,hp:1,cost:120,up:7,shape:'tri',req:['barracks',1],desc:'Shoot from 4 squares away.'},
+  ranger:{name:'Hill Rangers',abbr:'RNG',atk:5,def:3,mv:4,rng:4,men:20,hp:1,cost:160,up:8,shape:'tri',req:['npc','brannagh',65],desc:'Clan bowmen. Needs Elder Brannagh\u2019s friendship (65+).'},
+  cav:{name:'Light Cavalry',abbr:'CAV',atk:6,def:3,mv:6,rng:1,men:20,hp:1.2,cost:220,up:11,shape:'dia',cav:true,req:['barracks',2],desc:'Fast riders. Charging 2+ squares adds punch.'},
+  knight:{name:'Knights',abbr:'KNT',atk:9,def:7,mv:5,rng:1,men:20,hp:1.4,cost:380,up:18,shape:'dia',cav:true,req:['barracks',3],desc:'Armored shock cavalry.'},
+  mage:{name:'Battle Mages',abbr:'MAG',atk:14,def:1,mv:3,rng:3,men:8,hp:1,cost:360,up:18,shape:'circ',magic:true,req:['tower',1],desc:'Spells halve enemy armor. Fragile.'},
+  priest:{name:'Lantern Priests',abbr:'PRI',atk:2,def:3,mv:3,rng:1,men:10,hp:1,cost:240,up:12,shape:'circ',heal:true,req:['temple',2],desc:'Heal nearby companies in battle and after it.'},
+  wolf:{name:'Wolf Pack',abbr:'WLF',atk:5,def:2,mv:6,rng:1,men:16,hp:1,beast:true,shape:'dia',up:0,cost:0},
+  orc:{name:'Marauders',abbr:'MRD',atk:6,def:3,mv:4,rng:1,men:20,hp:1,beast:true,shape:'sq',up:0,cost:0},
+  troll:{name:'Cave Troll',abbr:'TRL',atk:14,def:8,mv:3,rng:1,men:5,hp:3,beast:true,shape:'circ',up:0,cost:0},
+  wyvern:{name:'Wyvern',abbr:'WYV',atk:11,def:5,mv:7,rng:1,men:6,hp:2.5,beast:true,shape:'dia',up:0,cost:0}
+};
+const RECRUITABLE=['militia','spear','sword','archer','ranger','cav','knight','mage','priest'];
+const TROOP_SEQ=['militia','spear','archer','militia','sword','archer','spear','cav','sword','militia','knight','archer'];
+const LVLS=[{n:'Green',xp:0,b:0},{n:'Regular',xp:20,b:1},{n:'Veteran',xp:50,b:2},{n:'Elite',xp:100,b:3},{n:'Legendary',xp:180,b:4}];
+const HERO_XP=[0,40,100,180,300,450];
+
+const BLD={
+  farm:{name:'Farms',max:3,cost:[150,300,500],desc:'More food every month.'},
+  market:{name:'Market',max:3,cost:[200,400,700],desc:'+25% tax income per level.'},
+  walls:{name:'Walls',max:3,cost:[250,500,800],desc:'Defenders on the walls are much harder to hit.'},
+  barracks:{name:'Barracks',max:3,cost:[200,450,750],desc:'Unlocks troops; raises training and equipment limits.'},
+  temple:{name:'Temple',max:3,cost:[180,360,600],desc:'Happier townsfolk. Level 2 trains priests.'},
+  tower:{name:'Mage Tower',max:1,cost:[600],desc:'Trains Battle Mages.'}
+};
+
+const NPCS={
+  odran:{name:'Bishop Odran',short:'Bishop Odran',role:'Lantern Church',color:'#b0862a',ini:'O'},
+  selka:{name:'Guildmistress Selka Venn',short:'Selka Venn',role:'Merchant Guild',color:'#2d7a6e',ini:'S'},
+  corvin:{name:'Marshal Corvin Hale',short:'Marshal Corvin',role:'Your marshal',color:'#4a5a78',ini:'C'},
+  ysolde:{name:'Lady Ysolde of Mirewood',short:'Lady Ysolde',role:'Ruler of Mirewood',color:'#8a3f6a',ini:'Y'},
+  brannagh:{name:'Elder Brannagh',short:'Elder Brannagh',role:'The Hill Clans',color:'#6b5a2e',ini:'B'}
+};
+const HERO_NAMES=['Ser Aldous Crane','Mara Thistledown','Bram Ironside','Lysa Varn','Tobin Ashgrove','Dalia Fenwick','Garrick Stone','Nessa Hollow','Edric Vale','Rowan Teague','Iselle Marsh','Hugh Bracken'];
+
+/* =========================================================
+   STATE & HELPERS
+   ========================================================= */
+let G=null;           // game state (serializable)
+let CT={};            // tile index -> city index
+let sel=null;         // selected army
+let hover=null;       // hovered tile {x,y}
+let reach=null;       // reach result for selected army
+let busy=false;
+let FXL=[];
+let modalKind=null, modalCity=null, modalArmy=null, modalChoice=null, modalClosable=true;
+
+const R=Math.random;
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const pick=a=>a[Math.floor(R()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const idx=(x,y)=>y*MW+x;
+const inMap=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+function cityAtXY(x,y){const i=CT[idx(x,y)]; return i===undefined?null:G.cities[i];}
+function armyAtXY(x,y){return G.armies.find(a=>a.x===x&&a.y===y)||null;}
+function myCities(){return G.cities.filter(c=>c.owner==='player');}
+function myArmies(){return G.armies.filter(a=>a.owner==='player');}
+function homeCity(){const h=G.cities[0]; return h.owner==='player'?h:(myCities()[0]||h);}
+function moveCost(j){ if(CT[j]!==undefined||G.road[j]) return 2; return TCOST[G.tiles[j]]; }
+function season(){const m=G.turn%12; return m>=2&&m<=4?'Spring':m>=5&&m<=7?'Summer':m>=8&&m<=10?'Autumn':'Winter';}
+function isWinter(){return season()==='Winter';}
+function lvlOf(xp){let i=0; for(let k=0;k<LVLS.length;k++) if(xp>=LVLS[k].xp) i=k; return i;}
+function heroLevel(h){let l=1; for(let k=1;k<HERO_XP.length;k++) if(h.xp>=HERO_XP[k]) l=k+1; return l;}
+function newUnit(type){return {id:G.nextId++,type,men:UT[type].men,xp:0,arm:0,wpn:0};}
+function makeArmy(owner,x,y,types,hero){const a={id:G.nextId++,owner,x,y,units:types.map(newUnit),hero:hero||null,mp:0,garrison:false,done:false}; G.armies.push(a); return a;}
+function armyName(a){ if(a.hero) return a.hero.name+(a.hero.lord?' (you)':''); const c=cityAtXY(a.x,a.y); if(c&&c.owner===a.owner) return c.name+' garrison'; if(a.owner==='beast') return 'Beast band'; return (a.owner==='player'?'Company':FAC[a.owner].name)+' host'; }
+function unitPower(u){const t=UT[u.type], b=LVLS[lvlOf(u.xp)].b; return u.men*t.hp*((t.atk+u.wpn+b)+(t.def+u.arm+b))*(t.rng>1?1.1:1);}
+function armyPower(a){return a.units.reduce((s,u)=>s+unitPower(u),0)*(a.hero?1+a.hero.level*0.05:1);}
+function armyMaxMP(a){ let m=a.units.length?Math.min(...a.units.map(u=>UT[u.type].mv)):4; let mp=(4+m)*2; if(isWinter()) mp=Math.floor(mp*0.7); return mp; }
+function th(x,y,k){let n=(x*374761393+y*668265263+k*1442695041)|0; n=Math.imul(n^(n>>>13),1274126177); n=n^(n>>>16); return ((n>>>0)%10000)/10000;}
+function initDerived(){ CT={}; G.cities.forEach((c,i)=>CT[idx(c.x,c.y)]=i); }
+function log(msg,cls){ G.log.push({t:`${MONTHS[G.turn%12].slice(0,3)} Y${Math.floor(G.turn/12)+1}`,msg,cls:cls||''}); if(G.log.length>120) G.log.shift(); }
+function toast(msg){const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true,2200);}
+function relLabel(v){return v<20?'Hostile':v<40?'Cold':v<60?'Neutral':v<80?'Friendly':'Devoted';}
+function powerWord(r){return r<0.6?'much weaker than':r<0.9?'weaker than':r<1.15?'about even with':r<1.7?'stronger than':'far stronger than';}
+
+/* Dijkstra over the strategic map. stopFn(j): tile may be entered as a destination but not passed through. */
+function dijkstra(sx,sy,costFn,maxCost=Infinity,stopFn=null){
+  const N=MW*MH, dist=new Float64Array(N).fill(Infinity), prev=new Int32Array(N).fill(-1), heap=[];
+  const push=(d,i)=>{heap.push([d,i]); let k=heap.length-1; while(k>0){const p=(k-1)>>1; if(heap[p][0]<=heap[k][0]) break; [heap[p],heap[k]]=[heap[k],heap[p]]; k=p;}};
+  const pop=()=>{const top=heap[0], last=heap.pop(); if(heap.length){heap[0]=last; let k=0; for(;;){const l=2*k+1,r=l+1; let m=k; if(l<heap.length&&heap[l][0]<heap[m][0]) m=l; if(r<heap.length&&heap[r][0]<heap[m][0]) m=r; if(m===k) break; [heap[m],heap[k]]=[heap[k],heap[m]]; k=m;}} return top;};
+  const s=idx(sx,sy); dist[s]=0; push(0,s);
+  while(heap.length){
+    const [d,i]=pop(); if(d>dist[i]) continue; if(d>maxCost) break;
+    if(i!==s && stopFn && stopFn(i)) continue;
+    const x=i%MW, y=(i/MW)|0;
+    for(const [dx,dy] of DIR4){ const nx=x+dx, ny=y+dy; if(!inMap(nx,ny)) continue; const j=idx(nx,ny);
+      const c=costFn(j); if(c===Infinity) continue; const nd=d+c; if(nd<dist[j]&&nd<=maxCost+20){dist[j]=nd; prev[j]=i; push(nd,j);} }
+  }
+  return {dist,prev};
+}
+function pathTo(prev,s,t){const p=[]; let c=t; while(c!==-1&&c!==s){p.push(c); c=prev[c];} if(c===-1) return null; return p.reverse();}
+
+/* =========================================================
+   MAP GENERATION
+   ========================================================= */
+function genMap(seed){
+  let s=seed>>>0;
+  const sr=()=>{s=(s+0x6D2B79F5)|0; let t=Math.imul(s^(s>>>15),1|s); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296;};
+  const noise=scale=>{const gw=Math.ceil(MW/scale)+2, gh=Math.ceil(MH/scale)+2, g=[]; for(let i=0;i<gw*gh;i++) g.push(sr());
+    return (x,y)=>{const fx=x/scale, fy=y/scale, x0=Math.floor(fx), y0=Math.floor(fy), tx=fx-x0, ty=fy-y0, sx=tx*tx*(3-2*tx), sy=ty*ty*(3-2*ty);
+      const a=g[y0*gw+x0], b=g[y0*gw+x0+1], c=g[(y0+1)*gw+x0], d=g[(y0+1)*gw+x0+1]; return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy;};};
+  const h1=noise(8),h2=noise(4),h3=noise(2),m1=noise(7),m2=noise(3);
+  const N=MW*MH, H=new Array(N), M=new Array(N);
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){const i=idx(x,y); H[i]=h1(x,y)*.55+h2(x,y)*.3+h3(x,y)*.15; M[i]=m1(x,y)*.65+m2(x,y)*.35;}
+  const pct=(arr,p)=>{const q=[...arr].sort((a,b)=>a-b); return q[Math.min(q.length-1,Math.floor(p*q.length))];};
+  const wT=pct(H,.09), mT=pct(H,.93), hT=pct(H,.8), swT=pct(H,.2), fT=pct(M,.72), smT=pct(M,.5);
+  const tiles=new Array(N);
+  for(let i=0;i<N;i++){const h=H[i], m=M[i]; let t=T.PLAIN;
+    if(h<wT) t=T.WATER; else if(h>mT) t=T.MOUNT; else if(h>hT) t=T.HILL; else if(h<swT&&m>smT) t=T.SWAMP; else if(m>fT) t=T.FOREST; tiles[i]=t;}
+  const ok=(x,y)=>x>=1&&y>=1&&x<MW-1&&y<MH-1&&tiles[idx(x,y)]!==T.WATER&&tiles[idx(x,y)]!==T.MOUNT;
+  const near=(tx,ty)=>{for(let r=0;r<12;r++) for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r) continue; const x=tx+dx,y=ty+dy; if(ok(x,y)) return [x,y]; } return [tx,ty];};
+  const pos=[near(3,Math.floor(MH/2)), near(MW-4,4), near(MW-4,MH-5)];
+  let minD=5.5, tries=0;
+  while(pos.length<12 && tries<8000){ tries++; if(tries%1500===0) minD-=.5;
+    const x=1+Math.floor(sr()*(MW-2)), y=1+Math.floor(sr()*(MH-2));
+    if(!ok(x,y)) continue; if(pos.some(p=>Math.hypot(p[0]-x,p[1]-y)<minD)) continue; pos.push([x,y]); }
+  pos.forEach(p=>tiles[idx(p[0],p[1])]=T.PLAIN);
+  const owners=pos.map(()=>'free'); owners[0]='player'; owners[1]='iron'; owners[2]='dusk';
+  const dist=(a,b)=>Math.hypot(pos[a][0]-pos[b][0],pos[a][1]-pos[b][1]);
+  const rest=()=>pos.map((p,i)=>i).filter(i=>owners[i]==='free');
+  const prot=new Set(rest().sort((a,b)=>dist(a,0)-dist(b,0)).slice(0,3));
+  for(let k=0;k<2;k++){const c=rest().filter(i=>!prot.has(i)).sort((a,b)=>dist(a,1)-dist(b,1))[0]; if(c!==undefined) owners[c]='iron';}
+  {const c=rest().filter(i=>!prot.has(i)).sort((a,b)=>dist(a,2)-dist(b,2))[0]; if(c!==undefined) owners[c]='dusk';}
+  const names=new Array(pos.length); names[0]='Thornhold'; names[1]='Varekhold'; names[2]='Duskmoor';
+  const ironN=['Ironmouth','Blackspire'], duskN=['Ravenscar'], freeN=['Mirewood','Ashford','Kestrel Rock','Dunmere','Highvale','Saltmarsh','Greyfen','Brightwater','Oakhurst'];
+  rest().sort((a,b)=>dist(a,0)-dist(b,0)).forEach(i=>names[i]=freeN.shift());
+  pos.forEach((p,i)=>{ if(i<3) return; if(owners[i]==='iron') names[i]=ironN.shift(); if(owners[i]==='dusk') names[i]=duskN.shift(); });
+  // roads: minimum spanning tree plus a few extra links
+  const road=new Array(N).fill(false), edges=[], inT=[0], outT=pos.map((p,i)=>i).slice(1);
+  while(outT.length){let best=null; for(const a of inT) for(const b of outT){const d=dist(a,b); if(!best||d<best[2]) best=[a,b,d];} edges.push(best); inT.push(best[1]); outT.splice(outT.indexOf(best[1]),1);}
+  const extra=[]; for(let a=0;a<pos.length;a++) for(let b=a+1;b<pos.length;b++) if(!edges.some(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a))) extra.push([a,b,dist(a,b)]);
+  extra.sort((p,q)=>p[2]-q[2]); edges.push(...extra.slice(0,3));
+  const cityT=new Set(pos.map(p=>idx(p[0],p[1]))), rc=[1,2,2,6,5,3];
+  for(const e of edges){ const a=e[0], b=e[1];
+    const {prev}=dijkstra(pos[a][0],pos[a][1],j=>road[j]?.4:(cityT.has(j)?1:rc[tiles[j]]));
+    const p=pathTo(prev,idx(pos[a][0],pos[a][1]),idx(pos[b][0],pos[b][1])); if(p) p.forEach(j=>{if(!cityT.has(j)) road[j]=true;}); }
+  return {tiles,road,cities:pos.map((p,i)=>({x:p[0],y:p[1],owner:owners[i],name:names[i]}))};
+}
+
+/* =========================================================
+   NEW GAME
+   ========================================================= */
+const DIFFS={
+  easy:{gold:1500,food:600,troops:['militia','spear','sword','archer','archer','cav'],econ:6,aiMult:.8,aggro:8,note:'More gold, a larger army and slower rivals.'},
+  normal:{gold:800,food:400,troops:['militia','militia','spear','archer'],econ:4,aiMult:1,aggro:5,note:'The intended balance.'},
+  hard:{gold:400,food:250,troops:['militia','militia','archer'],econ:3,aiMult:1.3,aggro:3,note:'A poor town, a thin army and rivals who strike early.'}
+};
+function econDesc(e){return ['','Ruined hamlet','Struggling village','Poor town','Modest town','Busy town','Thriving town','Prosperous town','Wealthy town','Rich trade city','Gilded capital'][e];}
+
+function newGame(o){
+  const seed=(R()*2147483647)|0, m=genMap(seed);
+  let cfg;
+  if(o.diff==='custom'){ const rv=DIFFS[o.rival]; cfg={gold:o.gold,food:100+o.econ*60,troops:TROOP_SEQ.slice(0,o.troops),econ:o.econ,aiMult:rv.aiMult,aggro:rv.aggro}; }
+  else cfg=DIFFS[o.diff];
+  const hardAI=o.diff==='hard'||(o.diff==='custom'&&o.rival==='hard');
+  G={v:1,seed,turn:2,lordName:o.name,diff:o.diff,aiMult:cfg.aiMult,aggro:cfg.aggro,tiles:m.tiles,road:m.road,cities:[],armies:[],
+    fac:{player:{gold:cfg.gold,food:cfg.food},iron:{gold:600},dusk:{gold:400},free:{gold:0},beast:{gold:0}},
+    morale:60,npc:{odran:50,selka:50,corvin:60,ysolde:45,brannagh:40},nextId:1,log:[],flags:{},truce:{},debts:[],
+    stats:{won:0,lost:0,taken:0},reserve:[],usedEvents:{},over:false};
+  m.cities.forEach((c,i)=>{
+    const city={id:i,name:c.name,x:c.x,y:c.y,owner:c.owner,pop:1500,tax:20,happy:55,bld:{farm:1,market:0,walls:1,barracks:0,temple:0,tower:0},built:false,bonus:0};
+    if(c.owner==='player'){ const e=cfg.econ; city.pop=1000+e*300; city.happy=50+e*2;
+      city.bld={farm:clamp(Math.floor(e/3),0,3),market:clamp(Math.floor((e-1)/3),0,3),walls:clamp(Math.floor(e/4),0,3),barracks:clamp(Math.max(e>=2?1:0,Math.floor(e/3.5)),0,3),temple:clamp(Math.floor((e-2)/3),0,3),tower:e>=10?1:0}; }
+    else if(i===1||i===2){ city.pop=2600; city.bld={farm:2,market:1,walls:2,barracks:2,temple:1,tower:0}; }
+    else if(c.owner!=='free'){ city.pop=1700; city.bld={farm:1,market:1,walls:1,barracks:1,temple:0,tower:0}; }
+    else { city.pop=1200+ri(0,10)*100; city.bld={farm:1+ri(0,1),market:ri(0,1),walls:1+(R()<.3?1:0),barracks:ri(0,1),temple:ri(0,1),tower:0}; }
+    G.cities.push(city);
+  });
+  initDerived();
+  const home=G.cities[0];
+  makeArmy('player',home.x,home.y,cfg.troops,{name:o.name,level:2,xp:40,lord:true});
+  G.cities.forEach((c,i)=>{ if(c.owner==='player') return; let list;
+    if(i===1) list=['sword','spear','spear','archer','cav']; else if(i===2) list=['sword','spear','archer','militia'];
+    else if(c.owner!=='free') list=['militia','spear','archer'];
+    else if(c.name==='Mirewood') list=['spear','spear','sword','archer'];
+    else list=pick([['militia','militia','spear','archer'],['militia','spear','archer'],['militia','spear','spear','archer','archer']]);
+    if(hardAI) list=list.concat(['spear']);
+    const a=makeArmy(c.owner,c.x,c.y,list,null); a.garrison=true; a.units.forEach(u=>u.xp=ri(0,25)); });
+  [['iron',1,{name:'Lord Varek',level:3,xp:100},['sword','sword','archer','cav']],['dusk',2,{name:'Warlord Kesh',level:2,xp:40},['sword','militia','archer','cav']]].forEach(([f,ci,h,l])=>{
+    const c=G.cities[ci], s=freeAdjacent(c.x,c.y); if(s){const a=makeArmy(f,s[0],s[1],l,h); a.units.forEach(u=>u.xp=ri(10,40));} });
+  for(let k=0;k<3;k++) spawnBeast();
+  myArmies().forEach(a=>a.mp=armyMaxMP(a));
+  log(`${o.name} takes the seat of Thornhold. The province of Valdor waits to see whether you will rule it or fall to it.`,'good');
+  log('Rivals: the Iron Pact under Lord Varek, and the Duskmoor Reavers under Warlord Kesh.');
+}
+
+function freeAdjacent(x,y){
+  for(let r=1;r<=3;r++){ const c=[];
+    for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r) continue; const nx=x+dx, ny=y+dy;
+      if(!inMap(nx,ny)) continue; const j=idx(nx,ny); if(moveCost(j)===Infinity) continue; if(armyAtXY(nx,ny)||CT[j]!==undefined) continue; c.push([nx,ny,Math.abs(dx)+Math.abs(dy)]); }
+    if(c.length){c.sort((a,b)=>a[2]-b[2]); return [c[0][0],c[0][1]];} }
+  return null;
+}
+function spawnBeast(){
+  for(let t=0;t<300;t++){ const x=ri(1,MW-2), y=ri(1,MH-2), j=idx(x,y);
+    if(G.tiles[j]===T.WATER||G.road[j]||armyAtXY(x,y)||CT[j]!==undefined) continue;
+    if(G.cities.some(c=>Math.abs(c.x-x)+Math.abs(c.y-y)<5)) continue;
+    const late=G.turn>26;
+    const comp=pick(late?[['troll','troll'],['orc','orc','orc','wolf'],['wyvern','wyvern'],['troll','orc','orc']]:[['wolf','wolf'],['orc','orc','wolf'],['orc','orc','orc'],['troll','wolf'],['wyvern'],['troll'],['wolf','wolf','wolf']]);
+    const a=makeArmy('beast',x,y,comp,null); a.units.forEach(u=>u.xp=ri(0,20)+G.turn); return a; }
+  return null;
+}
+
+/* =========================================================
+   ECONOMY
+   ========================================================= */
+const SEASON_FOOD={Spring:1,Summer:1.15,Autumn:1.45,Winter:.35};
+function cityFoodProd(c){return c.pop/100*(1.45+c.bld.farm*.8)*SEASON_FOOD[season()];}
+function cityFoodCons(c){return c.pop/100*1.35;}
+function cityIncome(c,tax){ const t=tax===undefined?c.tax:tax; let m=1+.25*c.bld.market;
+  if(c.owner==='player'){ if(G.npc.selka>=70) m+=.15; else if(G.npc.selka<=25) m-=.15; }
+  return c.pop/100*t*.4*m+(c.owner==='player'?(c.bonus||0):0); }
+function cityHappyTarget(c){ let t=68-(c.tax-15)*1.6+c.bld.temple*6; if(G.npc.odran>=70) t+=5; else if(G.npc.odran<=25) t-=6; return clamp(t,0,100); }
+function forecast(){
+  let inc=0,fp=0,fc=0,up=0,af=0;
+  for(const c of myCities()){inc+=cityIncome(c); fp+=cityFoodProd(c); fc+=cityFoodCons(c);}
+  for(const a of myArmies()){ for(const u of a.units){up+=UT[u.type].up; af+=u.men*.06;} if(a.hero&&!a.hero.lord) up+=10; }
+  return {inc:Math.round(inc),up:Math.round(up),gold:Math.round(inc-up),food:Math.round(fp-fc-af)};
+}
+function trainCost(){return G.npc.corvin>=70?30:40;}
+function trainCap(c){return 20+c.bld.barracks*15;}
+function equipCost(u,kind){return (u[kind]+1)*UT[u.type].men*4;}
+function equipCap(c){return c.bld.barracks;}
+function refillCost(u){return Math.ceil((UT[u.type].men-u.men)*UT[u.type].cost/UT[u.type].men*.5);}
+function canRecruitIn(c,t){const r=UT[t].req; if(!r) return true; if(r[0]==='npc') return G.npc[r[1]]>=r[2]; return c.bld[r[0]]>=r[1];}
+
+function monthlyPlayer(){
+  const P=G.fac.player, f=forecast();
+  P.gold+=f.gold; P.food+=f.food;
+  let starving=false; if(P.food<0){P.food=0; starving=true; log('The granaries are empty. Hunger spreads through your lands.','bad');}
+  if(P.gold<0){ P.gold=0; G.morale=clamp(G.morale-10,0,100);
+    myArmies().forEach(a=>{ if(a.units.length){const u=pick(a.units); u.men=Math.max(1,Math.floor(u.men*.7));} });
+    log('Your treasury cannot pay the soldiers. Some desert in the night.','bad'); }
+  for(const c of myCities()){
+    c.happy+=(cityHappyTarget(c)-c.happy)*.25+(R()*4-2); if(starving) c.happy-=10; c.happy=clamp(c.happy,0,100);
+    if(c.happy>=40&&!starving) c.pop*=1.006+.002*c.bld.farm; else if(c.happy<25||starving) c.pop*=.985;
+    c.pop=Math.round(clamp(c.pop,200,9000));
+    if(c.happy<15&&c!==G.cities[0]){ const g=armyAtXY(c.x,c.y);
+      if(!g&&R()<.35){ c.owner='free'; c.happy=45; const a=makeArmy('free',c.x,c.y,['militia','militia','militia'],null); a.garrison=true; log(`${c.name} rises in revolt and declares itself a free city!`,'bad'); }
+      else if(g&&R()<.3){ const u=pick(g.units); if(u){u.men=Math.max(1,u.men-ri(2,5));} log(`Riots in ${c.name}. Your garrison restores order, with losses.`,'bad'); } }
+  }
+  let mt=55; if(G.npc.corvin>=70) mt+=8; else if(G.npc.corvin<=25) mt-=10; if(starving) mt-=15;
+  G.morale=clamp(G.morale+(mt-G.morale)*.15,0,100);
+  if(G.npc.brannagh<=20&&R()<.25){ const loss=Math.min(P.gold,ri(60,140)); P.gold-=loss; P.food=Math.max(0,P.food-40); log(`Hill clan raiders strike your outlying farms: \u2212${loss} gold, \u221240 food.`,'bad'); }
+  // debts
+  G.debts=G.debts.filter(d=>{ if(d.due>G.turn) return true;
+    if(P.gold>=d.amount){P.gold-=d.amount; log(`You repay the guild loan of ${d.amount} gold.`); G.npc.selka=clamp(G.npc.selka+4,0,100);}
+    else { P.gold=0; G.npc.selka=clamp(G.npc.selka-25,0,100); G.morale=clamp(G.morale-5,0,100); log('You default on the guild loan. Selka Venn will not forget it.','bad'); }
+    return false; });
+  log(`Month\u2019s accounts: +${f.inc} taxes, \u2212${f.up} wages, food ${f.food>=0?'+':''}${f.food}.`);
+}
+
+/* =========================================================
+   STRATEGIC AI
+   ========================================================= */
+function aiPickType(c){
+  const opts=[];
+  if(c.bld.barracks===0) opts.push('militia','militia');
+  else opts.push('spear','spear','sword','archer','archer','militia');
+  if(c.bld.barracks>=2) opts.push('cav','sword');
+  if(c.bld.barracks>=3) opts.push('knight');
+  if(c.bld.tower) opts.push('mage');
+  if(c.bld.temple>=2) opts.push('priest');
+  return pick(opts);
+}
+async function aiTurn(fk){
+  const F=G.fac[fk], cities=G.cities.filter(c=>c.owner===fk);
+  if(!cities.length&&!G.armies.some(a=>a.owner===fk)) return;
+  let inc=0; cities.forEach(c=>inc+=cityIncome(c,20)*G.aiMult);
+  const up=G.armies.filter(a=>a.owner===fk).reduce((s,a)=>s+a.units.reduce((t,u)=>t+UT[u.type].up,0),0)*.5;
+  F.gold=Math.max(0,F.gold+Math.round(inc-up));
+  for(const c of cities){
+    c.pop=Math.min(6000,Math.round(c.pop*1.006));
+    if(F.gold>500&&R()<.1){ const ks=Object.keys(BLD).filter(k=>c.bld[k]<BLD[k].max&&k!=='tower'); const k=pick(ks); if(k&&F.gold>=BLD[k].cost[c.bld[k]]){F.gold-=BLD[k].cost[c.bld[k]]; c.bld[k]++;} }
+    let g=armyAtXY(c.x,c.y);
+    if(g&&g.owner!==fk) continue;
+    if(!g&&F.gold>=80){ g=makeArmy(fk,c.x,c.y,[],null); g.garrison=true; }
+    if(!g) continue;
+    g.units.forEach(u=>u.men=Math.min(UT[u.type].men,u.men+3));
+    for(let k=0;k<3&&g.units.length<7;k++){ const t=aiPickType(c); if(F.gold>=UT[t].cost+60){F.gold-=UT[t].cost; g.units.push(newUnit(t)); c.pop-=UT[t].men;} }
+  }
+  if(G.turn>=G.aggro){
+    let field=G.armies.filter(a=>a.owner===fk&&!cityAtXY(a.x,a.y));
+    const maxField=1+Math.floor((G.turn-2)/10);
+    for(const c of cities){ if(field.length>=maxField) break; const g=armyAtXY(c.x,c.y);
+      if(g&&g.owner===fk&&g.units.length>=6){ const s=freeAdjacent(c.x,c.y); if(!s) continue;
+        g.units.sort((a,b)=>unitPower(b)-unitPower(a)); const take=g.units.splice(0,Math.min(4,g.units.length-2));
+        const a=makeArmy(fk,s[0],s[1],[],null); a.units=take; field.push(a); } }
+    for(const a of field.slice()){ if(G.over) return; if(G.armies.includes(a)) await aiMoveArmy(a); }
+  }
+}
+async function aiMoveArmy(a){
+  a.mp=armyMaxMP(a);
+  const occ=new Map(); G.armies.forEach(o=>occ.set(idx(o.x,o.y),o));
+  const stop=j=>(occ.has(j)&&occ.get(j)!==a)||(CT[j]!==undefined&&G.cities[CT[j]].owner!==a.owner);
+  const {dist,prev}=dijkstra(a.x,a.y,j=>moveCost(j),Infinity,stop);
+  const myP=armyPower(a); let best=null;
+  for(const c of G.cities){ if(c.owner===a.owner) continue; if(c.owner==='player'&&G.truce[a.owner]>G.turn) continue;
+    const j=idx(c.x,c.y); if(dist[j]===Infinity) continue; const g=occ.get(j); const dp=g?armyPower(g)*(1+.25*c.bld.walls):0;
+    if(myP<dp*1.3) continue; const sc=(c.owner==='player'?1.4:1)*(1+c.pop/3000)/(dist[j]+12); if(!best||sc>best.sc) best={sc,j}; }
+  for(const o of G.armies){ if(o.owner===a.owner||cityAtXY(o.x,o.y)) continue; if(o.owner==='player'&&G.truce[a.owner]>G.turn) continue;
+    const j=idx(o.x,o.y); if(dist[j]>40) continue; if(myP<armyPower(o)*1.2) continue; const sc=(o.owner==='beast'?.6:1.1)/(dist[j]+8); if(!best||sc>best.sc) best={sc,j}; }
+  if(!best) return;
+  const path=pathTo(prev,idx(a.x,a.y),best.j); if(path) await aiFollow(a,path);
+}
+async function aiFollow(a,path){
+  for(const j of path){
+    if(!G.armies.includes(a)||G.over) return;
+    const c=moveCost(j); if(c===Infinity) return; if(c>a.mp&&a.mp<armyMaxMP(a)) return;
+    const x=j%MW, y=(j/MW)|0, o=armyAtXY(x,y), city=cityAtXY(x,y);
+    if(o){ if(o.owner===a.owner) return; if(a.owner!=='beast'&&o.owner==='player'&&G.truce[a.owner]>G.turn) return;
+      const r=await battle(a,o);
+      if(r==='att'&&G.armies.includes(a)&&!armyAtXY(x,y)){ if(city&&a.owner!=='beast'){a.x=x; a.y=y; await captureCity(a,city);} else if(!city){a.x=x; a.y=y;} }
+      a.mp=0; return; }
+    if(city&&city.owner!==a.owner){ if(a.owner==='beast'){raidCity(a,city); a.mp=0; return;}
+      if(city.owner==='player'&&G.truce[a.owner]>G.turn) return;
+      a.x=x; a.y=y; await captureCity(a,city); a.mp=0; return; }
+    a.x=x; a.y=y; a.mp-=c;
+  }
+}
+function raidCity(a,c){
+  c.pop=Math.round(c.pop*.9); c.happy=clamp(c.happy-10,0,100);
+  if(c.owner==='player'){ const loss=Math.round(G.fac.player.gold*.08); G.fac.player.gold-=loss; log(`Beasts raid undefended ${c.name}! Townsfolk slain and ${loss} gold lost.`,'bad'); }
+}
+async function beastTurn(){
+  for(const a of G.armies.filter(a=>a.owner==='beast')){
+    if(!G.armies.includes(a)||G.over) continue; a.mp=armyMaxMP(a);
+    const myP=armyPower(a); let tgt=null, bd=99;
+    for(const o of G.armies){ if(o.owner==='beast') continue; const d=Math.abs(o.x-a.x)+Math.abs(o.y-a.y); if(d>5) continue;
+      const op=armyPower(o)*(cityAtXY(o.x,o.y)?1.5:1); if(op*1.1<myP&&d<bd){bd=d; tgt=[o.x,o.y];} }
+    if(!tgt) for(const c of G.cities){ if(armyAtXY(c.x,c.y)) continue; const d=Math.abs(c.x-a.x)+Math.abs(c.y-a.y); if(d<=4&&d<bd){bd=d; tgt=[c.x,c.y];} }
+    if(tgt){
+      const occ=new Map(); G.armies.forEach(o=>occ.set(idx(o.x,o.y),o));
+      const {prev}=dijkstra(a.x,a.y,j=>moveCost(j),Infinity,j=>(occ.has(j)&&occ.get(j)!==a)||CT[j]!==undefined);
+      const p=pathTo(prev,idx(a.x,a.y),idx(tgt[0],tgt[1])); if(p) await aiFollow(a,p);
+    } else {
+      for(let s=0;s<2;s++){ const d=pick(DIR4), nx=a.x+d[0], ny=a.y+d[1]; if(!inMap(nx,ny)) continue; const j=idx(nx,ny);
+        if(moveCost(j)===Infinity||armyAtXY(nx,ny)||CT[j]!==undefined) continue; a.x=nx; a.y=ny; }
+    }
+  }
+  const nb=G.armies.filter(a=>a.owner==='beast').length;
+  if(nb<Math.min(7,3+Math.floor(G.turn/12))&&R()<.25) spawnBeast();
+}
+function freeCitiesTick(){
+  for(const c of G.cities){ if(c.owner!=='free') continue; const g=armyAtXY(c.x,c.y);
+    if(g&&g.owner==='free'){ g.units.forEach(u=>u.men=Math.min(UT[u.type].men,u.men+2)); if(g.units.length<3&&R()<.15) g.units.push(newUnit('militia'));
+      if(c.name==='Mirewood'&&G.npc.ysolde<=15&&g.units.length<7&&R()<.2) g.units.push(newUnit('spear')); }
+    else if(!g&&R()<.2){ const a=makeArmy('free',c.x,c.y,['militia'],null); a.garrison=true; } }
+}
+
+/* =========================================================
+   CONQUEST & DEFEAT
+   ========================================================= */
+function removeArmy(a){const i=G.armies.indexOf(a); if(i>=0) G.armies.splice(i,1); if(sel===a){sel=null; reach=null;}}
+function armyDefeated(a){
+  removeArmy(a);
+  if(!a.hero) return;
+  if(a.hero.lord){
+    const cs=myCities().filter(c=>!(c.x===a.x&&c.y===a.y));
+    if(cs.length&&R()<.75){
+      cs.sort((p,q)=>(Math.abs(p.x-a.x)+Math.abs(p.y-a.y))-(Math.abs(q.x-a.x)+Math.abs(q.y-a.y)));
+      const c=cs[0]; let g=armyAtXY(c.x,c.y);
+      if(g&&g.owner==='player'){ if(g.hero) G.reserve.push(g.hero); g.hero=a.hero; }
+      else if(!g){ g=makeArmy('player',c.x,c.y,['militia'],a.hero); }
+      G.morale=clamp(G.morale-6,0,100);
+      log(`${a.hero.name} escapes the rout and rides hard for ${c.name}.`,'bad');
+    } else gameOver(false,`${a.hero.name} fell on the field of battle. With no heir to raise the banner, your house is ended.`);
+  } else if(a.owner==='player'){
+    if(R()<.5){G.reserve.push(a.hero); log(`${a.hero.name} escapes the defeat and awaits a new command.`);} else log(`${a.hero.name} was slain in battle.`,'bad');
+  } else log(`${a.hero.name} of ${FAC[a.owner].name} has fallen!`,'good');
+}
+async function captureCity(a,c){
+  const prev=c.owner; c.owner=a.owner; a.garrison=true;
+  if(a.owner==='player'){
+    G.stats.taken++; c.happy=Math.max(10,c.happy-15); c.tax=20;
+    if(c.name==='Mirewood'&&prev==='free'){ G.npc.ysolde=0; log('Lady Ysolde flees Mirewood, swearing never to forgive you.','bad'); }
+    const sack=Math.round(c.pop*.25), trib=Math.round(c.pop*.08);
+    const i=await choose(`${c.name} is yours`,`<p>Your banners fly over ${esc(c.name)}. The townsfolk crowd the square, waiting to learn what kind of ruler you will be.</p>`,
+      [{label:`Sack the city (+${sack} gold; hated by townsfolk and church)`},{label:`Levy a war tribute (+${trib} gold)`},{label:'Show mercy and pay for the damage (\u221240 gold)'}]);
+    FXL=[];
+    if(i===0){fxGold(sack); fxHappyC(c,-30); fxPop(c,-.1); fxRel('odran',-10); fxRel('selka',-5); fxMorale(6);}
+    else if(i===1){fxGold(trib); fxHappyC(c,-8);}
+    else {fxGold(-40); fxHappyC(c,12); fxRel('odran',6); fxRel('selka',3);}
+    log(`${c.name} taken. ${FXL.join(', ')}.`,'good');
+  } else {
+    if(prev==='player') log(`${c.name} has fallen to ${FAC[a.owner].name}!`,'bad');
+    else if(G.cities.some(k=>k.owner==='player')) log(`${FAC[a.owner].name} seized ${c.name}.`);
+    c.happy=40;
+  }
+  checkEnd();
+}
+function checkEnd(){
+  if(G.over) return true;
+  const mine=myCities().length;
+  if(mine===0){gameOver(false,'Your last city has fallen. Your banners are torn down across Valdor.'); return true;}
+  if(mine===G.cities.length){gameOver(true,`Every city in Valdor flies your banner. ${G.lordName} is proclaimed sovereign of the province.`); return true;}
+  return false;
+}
+function gameOver(win,msg){
+  if(G.over) return; G.over=true; clearSave();
+  const years=Math.floor((G.turn-2)/12), months=(G.turn-2)%12;
+  setTimeout(()=>{
+    showModal(`<div class="mhead"><h2>${win?'Victory':'Defeat'}</h2></div><div class="mbody"><p>${esc(msg)}</p>
+      <p>Reign: ${years} years, ${months} months. Battles won: ${G.stats.won}, lost: ${G.stats.lost}. Cities taken: ${G.stats.taken}.</p></div>
+      <div class="btnrow"><button class="primary" data-act="newgame">Start a new campaign</button></div>`,{closable:false});
+    modalKind='over';
+  },300);
+}
+
+/* =========================================================
+   BATTLES (tactical engine, used for both manual and auto)
+   ========================================================= */
+let B=null;
+const BW=14, BH=10, BTS=48;
+const BT={GRASS:0,WOOD:1,HILL:2,ROCK:3,WALL:4,MUD:5};
+const BTCOST=[1,2,2,Infinity,3,3];
+
+function setupBattle(att,def,walls,mapT){
+  const b={w:BW,h:BH,terr:new Array(BW*BH).fill(0),units:[],round:1,turnSide:0,siege:walls,att,def,log:[],over:false,winner:null,retreat:-1,
+    playerSide:att.owner==='player'?0:(def.owner==='player'?1:-1),sel:null,reach:null,render:false,autoRest:false,resolveTurn:null};
+  const wood=mapT===T.FOREST?.28:mapT===T.SWAMP?.06:.08, hill=mapT===T.HILL||mapT===T.MOUNT?.22:.06, rock=mapT===T.MOUNT?.1:.03, mud=mapT===T.SWAMP?.25:.02;
+  for(let y=0;y<BH;y++) for(let x=3;x<=10;x++){ const r=R(); let t=0;
+    if(r<rock) t=BT.ROCK; else if(r<rock+wood) t=BT.WOOD; else if(r<rock+wood+hill) t=BT.HILL; else if(r<rock+wood+hill+mud) t=BT.MUD;
+    b.terr[y*BW+x]=t; }
+  if(walls>0){ for(let y=0;y<BH;y++){ b.terr[y*BW+10]=BT.WALL; b.terr[y*BW+11]=0; b.terr[y*BW+12]=0; } }
+  const place=(army,side,cols)=>{
+    const rows=[4,5,3,6,2,7,1,8,0,9];
+    const melee=army.units.filter(u=>UT[u.type].rng===1&&!UT[u.type].heal), back=army.units.filter(u=>UT[u.type].rng>1||UT[u.type].heal);
+    const slots=[]; cols.forEach(cx=>rows.forEach(ry=>slots.push([cx,ry])));
+    const frontSlots=slots.slice(0,10), backSlots=slots.slice(10);
+    const used=new Set();
+    const put=(u,pref)=>{ let s=pref.find(p=>!used.has(p+'')&&b.terr[p[1]*BW+p[0]]!==BT.ROCK) || slots.find(p=>!used.has(p+'')&&b.terr[p[1]*BW+p[0]]!==BT.ROCK);
+      if(!s) return; used.add(s+''); b.terr[s[1]*BW+s[0]]=b.terr[s[1]*BW+s[0]]===BT.ROCK?0:b.terr[s[1]*BW+s[0]];
+      b.units.push({u,side,x:s[0],y:s[1],mp:0,acted:false,moved:0,t:UT[u.type]}); };
+    melee.forEach(u=>put(u,frontSlots)); back.forEach(u=>put(u,backSlots));
+  };
+  place(att,0,[2,1,3]);
+  place(def,1,walls>0?[10,11,12]:[11,12,10]);
+  b.startMen=[att.units.reduce((s,u)=>s+u.men,0),def.units.reduce((s,u)=>s+u.men,0)];
+  return b;
+}
+const balive=s=>B.units.filter(b=>b.side===s&&b.u.men>0);
+const bAt=(x,y)=>B.units.find(b=>b.x===x&&b.y===y&&b.u.men>0)||null;
+const cheb=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
+const bT=(x,y)=>B.terr[y*BW+x];
+function bArmy(bu){return bu.side===0?B.att:B.def;}
+function bTerrDef(x,y){const t=bT(x,y); return t===BT.WOOD?2:t===BT.HILL?1:t===BT.WALL?1+B.siege:t===BT.MUD?-1:0;}
+function bRange(bu){return bu.t.rng+(bu.t.rng>1&&bT(bu.x,bu.y)===BT.HILL?1:0);}
+function bAdjEnemy(bu,x=bu.x,y=bu.y){return B.units.some(o=>o.side!==bu.side&&o.u.men>0&&Math.max(Math.abs(o.x-x),Math.abs(o.y-y))===1);}
+function bAtk(bu,tg,ranged,fx=bu.x,fy=bu.y){
+  const t=bu.t, u=bu.u, lb=LVLS[lvlOf(u.xp)].b, army=bArmy(bu);
+  let a=t.atk+u.wpn+lb;
+  if(army.hero) a+=Math.floor((army.hero.level+1)/2);
+  if(army.owner==='player') a+=(G.morale-50)/25;
+  if(t.anti&&tg.t.cav) a+=4;
+  if(t.cav&&!ranged&&bu.moved>=2) a+=2;
+  if(ranged&&bAdjEnemy(bu,fx,fy)) a*=.5;
+  return Math.max(1,a);
+}
+function bDef(bu,att){
+  const t=bu.t, u=bu.u, lb=LVLS[lvlOf(u.xp)].b, army=bArmy(bu);
+  let d=t.def+u.arm+lb+bTerrDef(bu.x,bu.y);
+  if(army.hero) d+=Math.floor(army.hero.level/2);
+  if(att.t.magic) d*=.5;
+  return Math.max(.5,d);
+}
+function bCas(att,def,ranged,mult=1,expected=false){
+  const c=att.u.men*bAtk(att,def,ranged)*(expected?1:(.85+R()*.3))*mult/(bDef(def,att)*3+6)/def.t.hp;
+  if(expected) return Math.min(def.u.men,c);
+  let n=Math.floor(c); if(R()<c-n) n++; return Math.min(def.u.men,n);
+}
+function bName(bu){ const own=B.playerSide>=0?(bu.side===B.playerSide?'Your':'Enemy'):(bu.side===0?'Attacking':'Defending'); return `${own} ${bu.t.name}`; }
+function blog(msg,cls){B.log.unshift({msg,cls:cls||''}); if(B.log.length>60) B.log.pop();}
+function bDoAttack(att,def){
+  const ranged=att.t.rng>1, k=bCas(att,def,ranged);
+  def.u.men-=k; att.u.xp+=k*2+2;
+  let msg=`${bName(att)} ${ranged?(att.t.magic?'blast':'shoot'):'strike'} ${bName(def)}: ${k} fall`;
+  if(def.u.men>0&&cheb(att,def)===1){ const ck=bCas(def,att,def.t.rng>1,.5); att.u.men-=ck; def.u.xp+=ck*2; if(ck) msg+=`, ${ck} lost in return`; }
+  blog(msg+'.', B.playerSide===att.side?'good':(B.playerSide>=0?'bad':''));
+  if(def.u.men<=0) blog(`${bName(def)} are destroyed!`);
+  if(att.u.men<=0) blog(`${bName(att)} are destroyed!`);
+  att.acted=true; att.mp=0; bCheckEnd();
+}
+function bHeal(pr,tg){
+  const amt=Math.min(tg.t.men-tg.u.men,2+ri(0,2)+LVLS[lvlOf(pr.u.xp)].b);
+  tg.u.men+=amt; pr.u.xp+=3; pr.acted=true; pr.mp=0; blog(`${bName(pr)} tend ${bName(tg)}: ${amt} return to the line.`,'good');
+}
+function bCheckEnd(){
+  if(B.over) return;
+  if(!balive(0).length){B.over=true; B.winner=1;}
+  else if(!balive(1).length){B.over=true; B.winner=0;}
+}
+function bReach(bu){
+  const res=new Map(), start=bu.y*BW+bu.x; res.set(start,{c:0,prev:-1,steps:0});
+  if(bu.mp<=0) return res;
+  const q=[[0,start]];
+  while(q.length){
+    q.sort((a,b)=>a[0]-b[0]); const [c,i]=q.shift(); const cur=res.get(i); if(c>cur.c) continue;
+    const x=i%BW, y=(i/BW)|0;
+    if(i!==start&&bAdjEnemy(bu,x,y)) continue;
+    for(const [dx,dy] of DIR8){ const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=BW||ny>=BH) continue;
+      if(bAt(nx,ny)) continue; const tc=BTCOST[bT(nx,ny)]; if(tc===Infinity) continue; const nc=c+tc; if(nc>bu.mp) continue;
+      const j=ny*BW+nx; if(!res.has(j)||nc<res.get(j).c){res.set(j,{c:nc,prev:i,steps:cur.steps+1}); q.push([nc,j]);} }
+  }
+  return res;
+}
+function bMoveTo(bu,j,r){ const v=r.get(j); bu.x=j%BW; bu.y=(j/BW)|0; bu.mp-=v.c; bu.moved+=v.steps; if(bAdjEnemy(bu)) bu.mp=0; }
+function bScoreTarget(att,e,fx,fy){
+  const ox=att.x, oy=att.y; att.x=fx; att.y=fy;
+  const k=bCas(att,e,att.t.rng>1,1,true); let ck=0;
+  if(Math.max(Math.abs(fx-e.x),Math.abs(fy-e.y))===1&&e.u.men-k>0){ ck=e.u.men>0?bCas(e,att,e.t.rng>1,.5,true)*(1-k/e.u.men):0; }
+  att.x=ox; att.y=oy;
+  const val=e.t.hp*(e.t.atk+e.t.def)/6;
+  return k*val*(k>=e.u.men?1.6:1)+(e.t.rng>1?2:0)+(e.t.magic?3:0)-ck*.6;
+}
+function aiAct(bu){
+  const enemies=balive(1-bu.side); if(!enemies.length) return;
+  const holdWalls=B.siege>0&&bu.side===1;
+  if(bu.t.heal){
+    const hurt=()=>balive(bu.side).filter(o=>o!==bu&&cheb(o,bu)===1&&o.u.men<o.t.men*.85).sort((a,b)=>a.u.men/a.t.men-b.u.men/b.t.men)[0];
+    let w=hurt(); if(w){bHeal(bu,w); return;}
+    const tgt=balive(bu.side).filter(o=>o!==bu&&o.u.men<o.t.men).sort((a,b)=>a.u.men/a.t.men-b.u.men/b.t.men)[0];
+    if(tgt&&!holdWalls){ const r=bReach(bu); let best=null; for(const [j,v] of r){const x=j%BW,y=(j/BW)|0; const d=Math.max(Math.abs(x-tgt.x),Math.abs(y-tgt.y)); if(d<1) continue; const sc=d*10+v.c+(bAdjEnemy(bu,x,y)?30:0); if(!best||sc<best.sc) best={j,sc};} if(best) bMoveTo(bu,best.j,r); }
+    w=hurt(); if(w) bHeal(bu,w); else bu.acted=true; return;
+  }
+  if(bu.t.rng>1){
+    let inR=enemies.filter(e=>cheb(bu,e)<=bRange(bu));
+    if(!inR.length&&!holdWalls){
+      const r=bReach(bu); let best=null;
+      for(const [j,v] of r){ const x=j%BW,y=(j/BW)|0; const ox=bu.x,oy=bu.y; bu.x=x; bu.y=y; const rg=bRange(bu); bu.x=ox; bu.y=oy;
+        const md=Math.min(...enemies.map(e=>Math.max(Math.abs(e.x-x),Math.abs(e.y-y))));
+        const sc=md<=rg?100-(bAdjEnemy(bu,x,y)?60:0)-v.c:-md*3-v.c*.1; if(!best||sc>best.sc) best={j,sc}; }
+      if(best) bMoveTo(bu,best.j,r);
+      inR=enemies.filter(e=>cheb(bu,e)<=bRange(bu));
+    }
+    if(inR.length){ inR.sort((a,b)=>bScoreTarget(bu,b,bu.x,bu.y)-bScoreTarget(bu,a,bu.x,bu.y)); bDoAttack(bu,inR[0]); } else bu.acted=true;
+    return;
+  }
+  const r=bReach(bu); let best=null;
+  for(const e of enemies){
+    for(const [dx,dy] of DIR8){ const x=e.x+dx, y=e.y+dy; if(x<0||y<0||x>=BW||y>=BH) continue;
+      const here=x===bu.x&&y===bu.y; const j=y*BW+x;
+      if(!here&&(!r.has(j)||bAt(x,y))) continue;
+      if(holdWalls&&!here&&x<10) continue;
+      const ox=bu.x, oy=bu.y, om=bu.moved; bu.x=x; bu.y=y; if(!here) bu.moved+=r.get(j).steps;
+      const sc=bScoreTarget(bu,e,x,y)+bTerrDef(x,y)*.8-(here?0:r.get(j).c*.05);
+      bu.x=ox; bu.y=oy; bu.moved=om;
+      if(!best||sc>best.sc) best={sc,e,j,here};
+    } }
+  if(best){ if(!best.here) bMoveTo(bu,best.j,r); if(cheb(bu,best.e)===1) bDoAttack(bu,best.e); else bu.acted=true; return; }
+  if(holdWalls){bu.acted=true; return;}
+  let mv=null;
+  for(const [j,v] of r){ const x=j%BW,y=(j/BW)|0; const md=Math.min(...enemies.map(e=>Math.max(Math.abs(e.x-x),Math.abs(e.y-y)))); const sc=md*10+v.c*.1-bTerrDef(x,y)*.3; if(!mv||sc<mv.sc) mv={j,sc}; }
+  if(mv) bMoveTo(bu,mv.j,r);
+  bu.acted=true;
+}
+function bStartSide(side){ B.turnSide=side; for(const b of B.units) if(b.side===side){b.mp=b.t.mv; b.acted=false; b.moved=0;} }
+async function aiSide(side){
+  const order=balive(side).sort((a,b)=>(a.t.rng>1?1:0)-(b.t.rng>1?1:0));
+  for(const bu of order){
+    if(B.over) return; if(bu.u.men<=0||bu.acted) continue;
+    aiAct(bu);
+    if(B.render&&!B.autoRest){ drawBattle(); updateBattleUI(); await sleep(260); }
+  }
+}
+async function battleLoop(){
+  while(!B.over){
+    for(const side of [0,1]){
+      if(B.over) break;
+      bStartSide(side);
+      if(side===B.playerSide&&B.render&&!B.autoRest){
+        B.sel=null; bAutoSelect(); drawBattle(); updateBattleUI();
+        await new Promise(res=>B.resolveTurn=res); B.resolveTurn=null; B.sel=null; B.reach=null;
+        if(B.autoRest&&!B.over) await aiSide(side);
+      } else await aiSide(side);
+    }
+    if(B.over) break;
+    B.round++;
+    if(B.round>25){ B.over=true; B.winner=1; blog('Night falls. The attackers withdraw and the defenders hold the field.'); }
+  }
+}
+function finalizeBattle(){
+  const res={winner:B.winner,loss:[0,0],healed:[0,0],loot:0};
+  for(const side of [0,1]){
+    const army=side===0?B.att:B.def, won=side===B.winner;
+    army.units.forEach(u=>{ if(u.men>0) u.xp+=won?6:2; });
+    army.units=army.units.filter(u=>u.men>0);
+    if(B.retreat===side) army.units.forEach(u=>u.men=Math.max(1,Math.floor(u.men*.9)));
+    res.loss[side]=B.startMen[side]-army.units.reduce((s,u)=>s+u.men,0);
+    const pri=army.units.filter(u=>UT[u.type].heal).reduce((s,u)=>s+u.men,0);
+    if(pri>0) army.units.forEach(u=>{ const miss=UT[u.type].men-u.men, h=Math.floor(miss*Math.min(.4,pri/50)); u.men+=h; res.healed[side]+=h; });
+    if(army.hero){ army.hero.xp+=won?25:8; const nl=heroLevel(army.hero); if(nl>army.hero.level){army.hero.level=nl; if(army.owner==='player') log(`${army.hero.name} grows in renown (level ${nl}).`,'good');} }
+  }
+  if(B.playerSide>=0){
+    const pw=B.winner===B.playerSide; G.morale=clamp(G.morale+(pw?4:-8),0,100); G.stats[pw?'won':'lost']++;
+    if(pw){ const foe=B.playerSide===0?B.def:B.att; res.loot=foe.owner==='beast'?ri(80,250):ri(20,80); G.fac.player.gold+=res.loot; }
+  }
+  return res;
+}
+async function battle(att,def){
+  const city=cityAtXY(def.x,def.y), walls=city&&city.owner===def.owner?city.bld.walls:0;
+  const pInv=att.owner==='player'||def.owner==='player';
+  let mode='auto';
+  if(pInv){ mode=await preBattle(att,def,city,walls); if(mode==='cancel') return 'cancel'; }
+  let winner, retreatDef=false;
+  if(!def.units.length) winner=0;
+  else if(!att.units.length) winner=1;
+  else {
+    B=setupBattle(att,def,walls,G.tiles[idx(def.x,def.y)]);
+    if(mode==='tactical'){ B.render=true; await runTacticalUI(); }
+    else await battleLoop();
+    const res=finalizeBattle(); winner=res.winner; retreatDef=B.retreat===1;
+    if(pInv) await battleReport(res,att,def,city);
+    B=null;
+  }
+  if(retreatDef&&G.armies.includes(def)&&def.units.length){ const s=freeAdjacent(def.x,def.y); if(s){def.x=s[0]; def.y=s[1];} else def.units=[]; }
+  if(G.armies.includes(att)&&!att.units.length) armyDefeated(att);
+  if(G.armies.includes(def)&&!def.units.length) armyDefeated(def);
+  return winner===0?'att':'def';
+}
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+function showModal(html,opts={}){
+  const m=$('modal'); m.innerHTML=`<div class="mcard ${opts.wide?'wide':''}" role="dialog" aria-modal="true">${html}</div>`;
+  m.hidden=false; modalClosable=opts.closable!==false; modalKind=opts.kind||null;
+  const f=m.querySelector('button:not(:disabled), input, select'); if(f&&!opts.keepFocus) f.focus({preventScroll:true});
+}
+function hideModal(){ $('modal').hidden=true; $('modal').innerHTML=''; modalKind=null; modalCity=null; modalArmy=null; modalChoice=null; }
+function npcBadge(k){const n=NPCS[k]; return `<div class="npcline"><div class="badge" style="background:${n.color}">${n.ini}</div><div><div class="who">${esc(n.name)}</div><div class="soft">${esc(n.role)} \u2014 ${relLabel(G.npc[k])} (${Math.round(G.npc[k])})</div></div></div>`;}
+function choose(title,body,choices,opts={}){
+  return new Promise(res=>{
+    const btns=choices.map((c,i)=>`<button class="choice" data-i="${i}" ${c.disabled?'disabled':''}><kbd>${i+1}</kbd>${esc(c.label)}</button>`).join('');
+    showModal(`${opts.npc?npcBadge(opts.npc):''}<h2>${esc(title)}</h2><div class="mbody">${body}</div><div class="choices">${btns}</div>`,{closable:false,kind:'choice'});
+    modalChoice=i=>{ if(choices[i]&&!choices[i].disabled){ modalChoice=null; hideModal(); res(i);} };
+    $('modal').querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>modalChoice&&modalChoice(+b.dataset.i)));
+  });
+}
+async function preBattle(att,def,city,walls){
+  const pAtt=att.owner==='player', mine=pAtt?att:def, foe=pAtt?def:att;
+  const ratio=armyPower(mine)/Math.max(1,armyPower(foe)*(pAtt&&walls?1+.25*walls:1));
+  const where=city?(walls?` at the walls of ${esc(city.name)} (walls level ${walls})`:` at ${esc(city.name)}`):` in the ${TNAME[G.tiles[idx(def.x,def.y)]].toLowerCase()}`;
+  const list=a=>a.units.map(u=>`${UT[u.type].name} ${u.men}`).join(', ')||'no soldiers';
+  const body=`<p>${pAtt?`Your army under ${esc(armyName(att))} attacks ${esc(armyName(def))}`:`${esc(armyName(att))} attacks your army, ${esc(armyName(def))},`}${where}.</p>
+    <p><b>Your forces:</b> ${esc(list(mine))}<br><b>The enemy:</b> ${esc(list(foe))}</p>
+    <p>Scouts judge your force to be <b>${powerWord(ratio)}</b> theirs.</p>`;
+  const ch=[{label:'Command the battle yourself'},{label:'Let your captains fight it (auto-resolve)'}];
+  if(pAtt) ch.push({label:'Call off the attack'});
+  const i=await choose(pAtt?'Battle':'You are attacked!',body,ch);
+  return ['tactical','auto','cancel'][i];
+}
+async function battleReport(res,att,def,city){
+  const ps=att.owner==='player'?0:1, won=res.winner===ps;
+  let msg=won?'Victory! The enemy is broken.':(B.retreat===ps?'You sound the retreat and pull your soldiers back.':'Defeat. Your soldiers are driven from the field.');
+  if(B.round>25&&!won&&ps===0) msg='Night falls and your attack has not broken the defenders. You withdraw.';
+  const body=`<p>${msg}</p><p>Your losses: ${res.loss[ps]} soldiers. Enemy losses: ${res.loss[1-ps]}.${res.healed[ps]?` Your priests saved ${res.healed[ps]} wounded.`:''}${res.loot?` Spoils: ${res.loot} gold.`:''}</p>`;
+  log(`${won?'Victory':'Defeat'} against ${armyName(ps===0?def:att)}: lost ${res.loss[ps]}, slew ${res.loss[1-ps]}.`,won?'good':'bad');
+  await choose(won?'Victory':'Defeat',body,[{label:'Continue'}]);
+}
+
+/* =========================================================
+   EVENT EFFECT HELPERS
+   ========================================================= */
+const sgn=n=>(n>0?'+':'')+n;
+function fxGold(n){const P=G.fac.player, b=P.gold; P.gold=Math.max(0,Math.round(P.gold+n)); const d=P.gold-b; if(d) FXL.push(`${sgn(d)} gold`);}
+function fxFood(n){const P=G.fac.player, b=P.food; P.food=Math.max(0,Math.round(P.food+n)); const d=P.food-b; if(d) FXL.push(`${sgn(d)} food`);}
+function fxMorale(n){G.morale=clamp(G.morale+n,0,100); FXL.push(`troop morale ${sgn(n)}`);}
+function fxRel(k,n){G.npc[k]=clamp(G.npc[k]+n,0,100); FXL.push(`${NPCS[k].short} ${sgn(n)}`);}
+function fxHappyAll(n){myCities().forEach(c=>c.happy=clamp(c.happy+n,0,100)); FXL.push(`happiness in all cities ${sgn(n)}`);}
+function fxHappyC(c,n){c.happy=clamp(c.happy+n,0,100); FXL.push(`${c.name} happiness ${sgn(n)}`);}
+function fxPop(c,p){c.pop=Math.round(c.pop*(1+p)); FXL.push(`${c.name} population ${sgn(Math.round(p*100))}%`);}
+function homeArmy(){const h=homeCity(); const a=armyAtXY(h.x,h.y); return a&&a.owner==='player'?a:null;}
+function mirewood(){return G.cities.find(c=>c.name==='Mirewood');}
+function newHero(){const used=new Set([...G.armies.map(a=>a.hero&&a.hero.name),...G.reserve.map(h=>h.name)]); const n=HERO_NAMES.find(x=>!used.has(x))||('Captain '+ri(10,99)); return {name:n,level:1,xp:0};}
+function giveHero(h){ const a=myArmies().filter(a=>!a.hero).sort((p,q)=>q.units.length-p.units.length)[0]; if(a){a.hero=h; FXL.push(`${h.name} takes command of an army`);} else {G.reserve.push(h); FXL.push(`${h.name} joins your reserve of captains`);} }
+function addUnitHome(t){ const h=homeCity(); let a=homeArmy(); if(!a) a=makeArmy('player',h.x,h.y,[],null); if(a.units.length>=12) return false; a.units.push(newUnit(t)); FXL.push(`${UT[t].name} join your army at ${h.name}`); return true; }
+
+/* =========================================================
+   RANDOM EVENTS
+   ========================================================= */
+const EVENTS=[
+ {id:'pilgrims',title:'The hungry pilgrims',npc:'odran',
+  text:c=>`Bishop Odran arrives at your hall with mud on his robes. \u201cTwo hundred pilgrims are camped outside ${c.home.name}\u2019s gate, my lord, and they have not eaten in days. The Lantern teaches that a ruler is measured by their open hand.\u201d`,
+  choices:[{label:'Open the granaries to them (\u221280 food)',req:()=>G.fac.player.food>=80,run:c=>{fxFood(-80); fxRel('odran',12); fxHappyC(c.home,5); return 'The pilgrims sing your name as they move on, and the bishop preaches of your charity for weeks.';}},
+           {label:'We cannot spare the grain',run:()=>{fxRel('odran',-8); return 'Odran bows stiffly. \u201cI will pray that your granaries never run as empty as their bellies.\u201d';}}]},
+ {id:'caravan',title:'A venture to the southern ports',npc:'selka',
+  text:()=>`Selka Venn spreads a map across your table. \u201cA caravan to the southern ports. Spices, silver, dyed cloth. I\u2019ll manage it, you finance it. Two hundred gold, and I expect it back twice over \u2014 if the roads are kind.\u201d`,
+  choices:[{label:'Finance the caravan (\u2212200 gold)',req:()=>G.fac.player.gold>=200,run:()=>{fxGold(-200); if(R()<.65){fxGold(450); fxRel('selka',8); return 'The caravan returns heavy with silver. Selka grins as she counts your share.';} fxRel('selka',2); return 'Storms in the passes. The caravan returns with nothing but stories. Selka promises to make it up to you.';}},
+           {label:'Decline \u2014 the coffers are spoken for',run:()=>{fxRel('selka',-5); return 'Selka rolls up the map. \u201cAnother patron will be glad of it.\u201d';}}]},
+ {id:'bandits',title:'Bandits on the high road',
+  text:c=>`Merchants bound for ${c.home.name} report a band of brigands robbing travelers on the high road. Trade is drying up.`,
+  choices:[{label:'Send soldiers to clear the road',req:()=>{const a=homeArmy(); return !!(a&&a.units.length);},run:()=>{const a=homeArmy(), u=pick(a.units), l=Math.min(u.men-1,ri(2,5)); u.men-=l; u.xp+=8; fxGold(120); fxMorale(5); FXL.push(`${l} soldiers lost`); return 'Your soldiers rout the brigands and recover their hoard.';}},
+           {label:'Pay them to move on (\u2212100 gold)',req:()=>G.fac.player.gold>=100,run:c=>{fxGold(-100); fxMorale(-4); fxHappyC(c.home,-2); return 'The brigands take your coin and vanish. Your soldiers grumble at the insult.';}},
+           {label:'Leave the merchants to fend for themselves',run:c=>{fxHappyC(c.home,-8); fxFood(-60); return 'Trade withers and prices rise in the market.';}}]},
+ {id:'drill',title:'The marshal\u2019s drill yard',npc:'corvin',
+  text:()=>`Marshal Corvin Hale salutes. \u201cOur soldiers drill in a muddy field, my liege. Give me two hundred and fifty gold for a proper yard and practice arms, and I\u2019ll give you soldiers who don\u2019t flinch.\u201d`,
+  choices:[{label:'Fund the drill yard (\u2212250 gold)',req:()=>G.fac.player.gold>=250,run:()=>{fxGold(-250); fxRel('corvin',10); let n=0; myArmies().forEach(a=>{ if(cityAtXY(a.x,a.y)) a.units.forEach(u=>{u.xp+=12; n++;}); }); FXL.push(`${n} companies in your cities gain experience`); return 'Within a month the yard rings with steel. Corvin looks ten years younger.';}},
+           {label:'Not now, Marshal',run:()=>{fxRel('corvin',-8); return '\u201cAs you command.\u201d His jaw is tight.';}}]},
+ {id:'plague',title:'Sickness in the streets',npc:'odran',
+  text:c=>`A fever spreads through ${c.city.name}. Healers fear it will become a plague.`,
+  choices:[{label:'Seal the gates and quarantine the city',run:c=>{fxPop(c.city,-.05); fxHappyC(c.city,-6); fxRel('odran',4); return 'The sealed city suffers, but the sickness spreads no further.';}},
+           {label:'Pay the Lantern priests to tend the sick (\u2212150 gold)',req:()=>G.fac.player.gold>=150,run:c=>{fxGold(-150); fxPop(c.city,-.02); fxRel('odran',8); return 'The priests work day and night. Few die.';}},
+           {label:'Do nothing; fevers pass',run:c=>{fxPop(c.city,-.15); fxHappyC(c.city,-15); fxRel('odran',-6); return 'The fever burns through the city. The death carts roll for weeks.';}}]},
+ {id:'feast',title:'An invitation from Mirewood',npc:'ysolde',cond:()=>mirewood()&&mirewood().owner==='free',
+  text:()=>`A rider in Mirewood green brings a sealed letter. Lady Ysolde invites you to the Feast of First Frost, \u201cthat neighbors may become friends.\u201d`,
+  choices:[{label:'Attend, bearing a fine gift (\u2212150 gold)',req:()=>G.fac.player.gold>=150,run:()=>{fxGold(-150); fxRel('ysolde',15); return 'Ysolde receives you warmly and seats you at her right hand.';}},
+           {label:'Send a gracious letter of regret',run:()=>{fxRel('ysolde',4); return 'She replies with courtesy, if not warmth.';}},
+           {label:'Ignore the invitation',run:()=>{fxRel('ysolde',-10); fxMorale(2); return 'Your captains laugh at Mirewood\u2019s airs. Ysolde does not.';}}]},
+ {id:'feud',title:'The clans and the farmers',npc:'brannagh',
+  text:c=>`Hill clansmen have been grazing herds on farmland outside ${c.home.name}. The farmers want them driven off. Elder Brannagh insists the pastures were theirs long before your walls were built.`,
+  choices:[{label:'Side with the clans',run:c=>{fxRel('brannagh',15); fxHappyC(c.home,-8); return 'The herds stay. The farmers curse your name in the taverns.';}},
+           {label:'Side with the farmers',run:c=>{fxRel('brannagh',-12); fxHappyC(c.home,8); return 'The clansmen withdraw into the hills, sullen and silent.';}},
+           {label:'Pay to share the land (\u2212120 gold)',req:()=>G.fac.player.gold>=120,run:c=>{fxGold(-120); fxRel('brannagh',7); fxHappyC(c.home,3); return 'Boundary stones go up. Neither side is delighted, which is how you know it is fair.';}}]},
+ {id:'harvest',title:'A bumper harvest',cond:()=>season()==='Autumn',
+  text:()=>`The fields of Valdor groan under the best harvest in living memory.`,
+  choices:[{label:'Fill the granaries (+250 food)',run:()=>{fxFood(250); return 'Your stores swell. Winter holds fewer terrors.';}},
+           {label:'Sell the surplus through the guild (+200 gold)',run:()=>{fxGold(200); fxRel('selka',4); return 'Grain wagons roll to market and silver rolls back.';}},
+           {label:'Declare a harvest festival',run:()=>{fxFood(80); fxHappyAll(10); fxMorale(5); return 'Three days of dancing, bonfires and roasting oxen.';}}]},
+ {id:'deserters',title:'Deserters caught',npc:'corvin',
+  text:()=>`Marshal Corvin drags a dozen deserters before you. \u201cThey ran from the watch, my liege. The army is watching what you do.\u201d`,
+  choices:[{label:'Hang them as a warning',run:()=>{fxMorale(6); fxRel('odran',-6); fxHappyAll(-2); return 'No one deserts after that. Few smile, either.';}},
+           {label:'Pardon them',run:()=>{fxMorale(-5); fxRel('odran',6); return 'The men weep with gratitude. Corvin says nothing, loudly.';}},
+           {label:'Send them to the front as militia',req:()=>{const a=homeArmy(); return !a||a.units.length<12;},run:()=>{addUnitHome('militia'); fxMorale(-2); return 'They will fight. Whether they will fight well is another matter.';}}]},
+ {id:'sellsword',title:'A wandering sellsword',
+  text:c=>`A scarred captain with a fine sword walks into your hall at ${c.home.name}. \u201cI\u2019ve led men in three wars. For three hundred gold, I\u2019ll lead yours.\u201d`,
+  choices:[{label:'Hire the captain (\u2212300 gold)',req:()=>G.fac.player.gold>=300,run:()=>{fxGold(-300); const h=newHero(); h.level=2; h.xp=40; giveHero(h); return `${h.name} swears an oath on the hilt of that fine sword.`;}},
+           {label:'Send them away',run:()=>'The captain shrugs and rides east, toward your rivals.'}]},
+ {id:'lights',title:'Strange lights in the Greywood',
+  text:()=>`Woodcutters speak of pale lights deep in the old forest, near ruins no one remembers building.`,
+  choices:[{label:'Send an expedition (\u221260 gold)',req:()=>G.fac.player.gold>=60,run:()=>{fxGold(-60); const r=R();
+    if(r<.45){fxGold(400); return 'Your scouts find a buried vault of old coins beneath the ruins.';}
+    if(r<.75){const a=homeArmy(); if(a&&a.units.length){a.units.forEach(u=>u.wpn=Math.min(3,u.wpn+1)); FXL.push('your home army\u2019s weapons improve');} return 'They return with a cache of strange, keen-edged blades.';}
+    fxMorale(-4); return 'The expedition never returns. The soldiers whisper about curses.';}},
+           {label:'Leave the forest to its ghosts',run:()=>'The lights fade with the season, and the stories with them.'}]},
+ {id:'guildtax',title:'The guild protests your taxes',npc:'selka',cond:()=>myCities().some(c=>c.tax>=25),
+  text:()=>`Selka Venn leads a delegation of merchants. \u201cYour taxes are strangling trade. Lower them, or watch the markets empty.\u201d`,
+  choices:[{label:'Lower taxes in every city by 5',run:()=>{myCities().forEach(c=>c.tax=Math.max(0,c.tax-5)); fxRel('selka',10); fxHappyAll(5); FXL.push('taxes \u22125 everywhere'); return 'The merchants cheer and the stalls fill again.';}},
+           {label:'Refuse',run:()=>{fxRel('selka',-10); return 'The delegation leaves without a word.';}},
+           {label:'Quietly buy the guild\u2019s goodwill (\u2212150 gold)',req:()=>G.fac.player.gold>=150,run:()=>{fxGold(-150); fxRel('selka',3); return 'Selka pockets the purse. The protests fade.';}}]},
+ {id:'envoy',title:'An envoy from the Iron Pact',cond:()=>G.turn>=4&&!(G.truce.iron>G.turn)&&G.cities.some(c=>c.owner==='iron'),
+  text:()=>`An envoy in black iron mail stands in your hall. \u201cLord Varek offers you peace \u2014 for three hundred gold. Refuse, and he will take far more.\u201d`,
+  choices:[{label:'Pay the tribute for a five-month truce (\u2212300 gold)',req:()=>G.fac.player.gold>=300,run:()=>{fxGold(-300); G.truce.iron=G.turn+5; fxMorale(-8); FXL.push('truce with the Iron Pact for 5 months'); return 'The envoy smiles thinly and departs. Your captains will not meet your eyes.';}},
+           {label:'Refuse',run:()=>{fxMorale(5); G.fac.iron.gold+=300; return '\u201cThen Lord Varek will see you on the field.\u201d The Iron Pact musters.';}},
+           {label:'Throw the envoy in the dungeon',run:()=>{fxMorale(10); fxRel('odran',-5); G.fac.iron.gold+=500; return 'Your soldiers roar approval. Lord Varek will want blood for this.';}}]},
+ {id:'fire',title:'Fire in the granary',cond:()=>G.fac.player.food>=100,
+  text:()=>`Flames rise from the great granary in the night. By dawn, nearly a third of your stores are ash.`,
+  choices:[{label:'Rebuild at once (\u2212100 gold)',req:()=>G.fac.player.gold>=100,run:c=>{fxFood(-Math.round(G.fac.player.food*.3)); fxGold(-100); fxHappyC(c.home,3); return 'New timbers go up within a week. The town takes heart.';}},
+           {label:'Hunt down the arsonists',run:c=>{fxFood(-Math.round(G.fac.player.food*.3)); if(R()<.6){fxMorale(3); return 'Your soldiers catch a pair of Duskmoor agents with oil on their hands.';} fxHappyC(c.home,-5); return 'The hunt finds no one, and suspicion poisons the town.';}}]},
+ {id:'prodigy',title:'A gifted apprentice',
+  text:()=>`A tavern-keeper\u2019s daughter has set three haystacks alight with a glance. Her family begs you to sponsor her training \u2014 and the friends she brings.`,
+  choices:[{label:'Sponsor her circle (\u2212200 gold)',req:()=>{const a=homeArmy(); return G.fac.player.gold>=200&&(!a||a.units.length<12);},run:()=>{fxGold(-200); addUnitHome('mage'); return 'A company of young battle mages joins your army, eager to prove themselves.';}},
+           {label:'Decline',run:()=>'The family leaves for the east. You hope she never ends up on the wrong side of a battlefield.'}]},
+ {id:'wound',title:'The marshal\u2019s old wound',npc:'corvin',
+  text:()=>`Marshal Corvin\u2019s old leg wound has opened again. He insists he can keep working.`,
+  choices:[{label:'Pay for the best healer (\u2212100 gold)',req:()=>G.fac.player.gold>=100,run:()=>{fxGold(-100); fxRel('corvin',12); return 'Corvin is back on his feet in a fortnight and won\u2019t stop thanking you.';}},
+           {label:'Order him to rest',run:()=>{fxMorale(-3); fxRel('corvin',3); return 'The drills go slack without him, but he heals.';}},
+           {label:'Let him keep drilling the troops',run:()=>{fxRel('corvin',-10); const a=homeArmy(); if(a) a.units.forEach(u=>u.xp+=10); FXL.push('home army gains experience'); return 'He drills the troops hard and limps worse each day.';}}]},
+ {id:'shrine',title:'A shrine of the Lantern',npc:'odran',cond:()=>homeCity().bld.temple<3,
+  text:c=>`Bishop Odran wishes to raise a great shrine in ${c.home.name}. \u201cA beacon for the faithful. Three hundred gold, and the Lantern will remember you.\u201d`,
+  choices:[{label:'Build the shrine (\u2212300 gold, +1 temple level)',req:()=>G.fac.player.gold>=300,run:c=>{fxGold(-300); c.home.bld.temple++; fxRel('odran',15); FXL.push(`${c.home.name} temple +1`); return 'The shrine\u2019s lamp is lit at midwinter, and crowds come from every village.';}},
+           {label:'Decline',run:()=>{fxRel('odran',-6); return '\u201cThe Lantern is patient. I am less so.\u201d';}}]},
+ {id:'spies',title:'Spies from Duskmoor',cond:()=>G.cities.some(c=>c.owner==='dusk'),
+  text:()=>`Your watch has caught two Duskmoor spies sketching your walls.`,
+  choices:[{label:'Execute them',run:()=>{fxMorale(4); fxRel('odran',-3); return 'Their heads go up on the gate.';}},
+           {label:'Try to turn them',run:()=>{if(R()<.6){fxGold(150); G.fac.dusk.gold=Math.max(0,G.fac.dusk.gold-300); FXL.push('Duskmoor\u2019s treasury raided'); return 'They talk. Your agents empty a Duskmoor strongbox using what they tell you.';} fxMorale(-3); return 'They escape in the night, laughing.';}},
+           {label:'Release them as a gesture of mercy',run:()=>{fxRel('odran',5); fxMorale(-4); return 'The bishop praises your restraint. Your captains call it weakness.';}}]},
+ {id:'vein',title:'A vein of silver',
+  text:c=>`Miners near ${c.city.name} have struck silver.`,
+  choices:[{label:'Open a crown mine (\u2212200 gold, +40 gold each month)',req:()=>G.fac.player.gold>=200,run:c=>{fxGold(-200); c.city.bonus=(c.city.bonus||0)+40; fxRel('brannagh',-4); FXL.push(`${c.city.name} +40 gold per month`); return 'Ore carts begin rolling to your treasury.';}},
+           {label:'Let the local miners keep it',run:c=>{fxHappyC(c.city,10); fxRel('brannagh',5); return 'The miners toast your name in every alehouse.';}}]},
+ {id:'winter',title:'A bitter winter',cond:()=>isWinter()&&G.fac.player.food>=100,
+  text:()=>`Snow buries the roads and frost cracks the wells. The poor are starving.`,
+  choices:[{label:'Open the stores (\u2212100 food)',run:()=>{fxFood(-100); fxHappyAll(6); return 'Bread lines form at every gate, and the people remember who fed them.';}},
+           {label:'Ration strictly',run:()=>{fxHappyAll(-6); fxMorale(-2); return 'Your stores hold. Your people\u2019s goodwill does not.';}}]},
+ {id:'tourney',title:'A call for a tournament',npc:'corvin',
+  text:()=>`Your captains propose a grand tournament \u2014 jousting, archery, a melee \u2014 to lift spirits and draw merchants.`,
+  choices:[{label:'Host it (\u2212250 gold)',req:()=>G.fac.player.gold>=250,run:()=>{fxGold(-250); fxMorale(12); fxRel('corvin',5); fxRel('selka',5); return 'Banners, trumpets, and a champion carried shoulder-high. The army talks of nothing else.';}},
+           {label:'Not this year',run:()=>'The captains sigh and return to their duties.'}]},
+ {id:'hunt',title:'The clan hunt',npc:'brannagh',
+  text:()=>`Elder Brannagh invites you to join the clans\u2019 great autumn hunt in the high hills. \u201cCome see how real people live.\u201d`,
+  choices:[{label:'Join the hunt',run:()=>{fxRel('brannagh',10); const a=myArmies().find(a=>a.hero&&a.hero.lord); if(a){a.hero.xp+=20; const nl=heroLevel(a.hero); if(nl>a.hero.level){a.hero.level=nl;} FXL.push(`${a.hero.name} gains experience`);} return 'You bring down a great stag. The clansmen sing about it for a week.';}},
+           {label:'Decline politely',run:()=>{fxRel('brannagh',-3); return 'Brannagh shrugs. \u201cLowlanders.\u201d';}}]},
+ {id:'refugees',title:'Refugees from the east',npc:'odran',
+  text:c=>`A long column of refugees, fleeing the fighting in the east, arrives at ${c.home.name}\u2019s gates.`,
+  choices:[{label:'Take them in',req:()=>G.fac.player.food>=80,run:c=>{c.home.pop+=250; FXL.push(`${c.home.name} population +250`); fxFood(-80); fxHappyC(c.home,-3); fxRel('odran',6); return 'They settle in tents outside the walls, and soon in houses within them.';}},
+           {label:'Turn them away',run:()=>{fxRel('odran',-8); return 'The column turns south. The bishop does not speak to you for a week.';}}]},
+ {id:'loan',title:'A guild loan',npc:'selka',cond:()=>G.fac.player.gold<300&&!G.debts.length,
+  text:()=>`Selka Venn has heard your treasury is thin. \u201cThe guild could lend you five hundred. You\u2019d repay six hundred and fifty in six months. Friends help friends.\u201d`,
+  choices:[{label:'Take the loan (+500 gold now, 650 due in 6 months)',run:()=>{fxGold(500); G.debts.push({due:G.turn+6,amount:650}); fxRel('selka',3); return 'The gold arrives in iron-bound chests. So does the contract.';}},
+           {label:'Decline',run:()=>'\u201cThe offer stands, for now.\u201d'}]},
+ {id:'plea',title:'Mirewood asks for help',npc:'ysolde',cond:()=>mirewood()&&mirewood().owner==='free'&&G.armies.some(a=>a.owner==='beast'),
+  text:()=>`Lady Ysolde writes: beasts prowl the roads around Mirewood, and her guard is stretched thin. Will you help?`,
+  choices:[{label:'Send supplies and coin (\u2212150 gold)',req:()=>G.fac.player.gold>=150,run:()=>{fxGold(-150); fxRel('ysolde',12); return 'Ysolde writes back in her own hand, thanking you warmly.';}},
+           {label:'Promise to hunt the beasts',run:()=>{fxRel('ysolde',5); return 'She thanks you, and waits to see if you mean it.';}},
+           {label:'Mirewood\u2019s troubles are its own',run:()=>{fxRel('ysolde',-8); return 'Her reply is brief and very cold.';}}]}
+];
+async function runEvent(e,ctx){
+  const ch=e.choices.map(c=>({label:c.label,disabled:!!(c.req&&!c.req(ctx))}));
+  if(ch.every(c=>c.disabled)) return;
+  const i=await choose(e.title,`<p>${esc(e.text(ctx))}</p>`,ch,{npc:e.npc});
+  FXL=[]; const out=e.choices[i].run(ctx);
+  log(`${e.title}: ${FXL.join(', ')||'no change'}.`);
+  await choose(e.title,`<p>${esc(out)}</p>${FXL.length?`<p class="fx">${esc(FXL.join('; '))}</p>`:''}`,[{label:'Continue'}],{npc:e.npc});
+}
+async function maybeEvent(){
+  if(G.over||!myCities().length) return;
+  const mw=mirewood();
+  if(mw&&mw.owner==='free'&&G.npc.ysolde>=85&&!G.flags.unionAsked){
+    G.flags.unionAsked=true;
+    const i=await choose('A union of houses',`<p>Lady Ysolde comes to ${esc(homeCity().name)} in person. \u201cValdor will not survive divided. Let Mirewood and your house be joined \u2014 my city, my soldiers, my people, under one banner.\u201d</p>`,
+      [{label:'Accept the union'},{label:'Decline with respect'}],{npc:'ysolde'});
+    FXL=[];
+    if(i===0){ mw.owner='player'; mw.happy=75; const g=armyAtXY(mw.x,mw.y); if(g) g.owner='player'; G.npc.ysolde=100; log('Mirewood joins your realm peacefully. Lady Ysolde stands at your side.','good'); checkEnd(); }
+    else { G.npc.ysolde=70; G.flags.unionAsked=false; log('You decline the union. Ysolde is hurt, but understands.'); }
+    return;
+  }
+  if(R()>.5) return;
+  const cs=myCities(); const ctx={home:homeCity(),city:pick(cs)};
+  const pool=EVENTS.filter(e=>(G.turn-(G.usedEvents[e.id]??-99))>=8&&(!e.cond||e.cond(ctx)));
+  if(!pool.length) return;
+  const e=pick(pool); G.usedEvents[e.id]=G.turn;
+  await runEvent(e,ctx);
+}
+
+/* =========================================================
+   TURN FLOW
+   ========================================================= */
+async function endTurn(){
+  if(busy||G.over||modalKind) return;
+  busy=true; sel=null; reach=null; render();
+  for(const fk of ['iron','dusk']){ if(G.over) break; await aiTurn(fk); render(); }
+  if(!G.over) await beastTurn();
+  if(!G.over){ freeCitiesTick(); monthlyPlayer(); }
+  G.turn++;
+  if(!G.over&&!checkEnd()){
+    if(G.turn%12===2) log(`Spring of year ${Math.floor(G.turn/12)+1} arrives.`);
+    if(G.truce.iron===G.turn) log('Your truce with the Iron Pact has expired.','bad');
+    await maybeEvent();
+  }
+  G.cities.forEach(c=>c.built=false);
+  myArmies().forEach(a=>{a.mp=armyMaxMP(a); a.done=false;});
+  busy=false;
+  if(!G.over) saveGame(false);
+  render();
+}
+function planPath(a,tx,ty){
+  const occ=new Map(); G.armies.forEach(o=>occ.set(idx(o.x,o.y),o));
+  const t=idx(tx,ty);
+  const stop=j=>j!==t&&((occ.has(j)&&occ.get(j)!==a)||(CT[j]!==undefined&&G.cities[CT[j]].owner!=='player'));
+  const {prev}=dijkstra(a.x,a.y,j=>moveCost(j),Infinity,stop);
+  return pathTo(prev,idx(a.x,a.y),t);
+}
+function computeReach(a){
+  const occ=new Map(); G.armies.forEach(o=>occ.set(idx(o.x,o.y),o));
+  const stop=j=>(occ.has(j)&&occ.get(j)!==a)||(CT[j]!==undefined&&G.cities[CT[j]].owner!=='player');
+  return dijkstra(a.x,a.y,j=>moveCost(j),Math.max(a.mp,0),stop);
+}
+async function playerMove(a,path){
+  if(busy||!path||!path.length) return;
+  busy=true;
+  for(const j of path){
+    if(!G.armies.includes(a)||G.over) break;
+    const c=moveCost(j); if(c===Infinity){toast('Impassable.'); break;}
+    if(a.mp<=0){toast('This army has no movement left this month.'); break;}
+    if(c>a.mp&&a.mp<armyMaxMP(a)) break;
+    const x=j%MW, y=(j/MW)|0, o=armyAtXY(x,y), city=cityAtXY(x,y);
+    if(o&&o!==a){
+      if(o.owner==='player'){
+        if(o.units.length+a.units.length>12){toast('An army can hold at most 12 companies.'); break;}
+        o.units.push(...a.units); if(a.hero){ if(o.hero) G.reserve.push(o.hero); o.hero=a.hero; }
+        o.mp=Math.min(o.mp,a.mp-c); removeArmy(a); sel=o; log('Two of your armies join forces.'); break;
+      }
+      if(o.owner==='iron'&&G.truce.iron>G.turn){ G.truce.iron=0; G.morale=clamp(G.morale-5,0,100); G.npc.odran=clamp(G.npc.odran-5,0,100); log('You break the truce with the Iron Pact. Oathbreaking sits ill with your people.','bad'); }
+      const r=await battle(a,o);
+      if(r==='cancel') break;
+      if(G.armies.includes(a)){ a.mp=0;
+        if(r==='att'&&!armyAtXY(x,y)){ a.x=x; a.y=y; if(city&&city.owner!=='player') await captureCity(a,city); } }
+      break;
+    }
+    a.x=x; a.y=y; a.mp-=c;
+    if(city&&city.owner!=='player'){ a.mp=0; await captureCity(a,city); break; }
+    render(); await sleep(70);
+  }
+  busy=false;
+  if(sel&&G.armies.includes(sel)) reach=computeReach(sel); else {sel=null; reach=null;}
+  render();
+}
+function nextArmy(){
+  const list=myArmies().filter(a=>a.mp>0&&!a.done); if(!list.length){toast('Every army has moved. Press E to end the month.'); return;}
+  const i=sel?list.indexOf(sel):-1; sel=list[(i+1)%list.length]; reach=computeReach(sel); render();
+}
+
+/* =========================================================
+   MAP RENDERING
+   ========================================================= */
+const mapCv=$('map'); let mctx=null, terrLayer=null, dpr=1;
+const TCOL=['#cdbf87','#a9b06c','#c0a76d','#a39684','#7fa3b3','#9aa27c'];
+function setupMapCanvas(){
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  mapCv.width=MAPW*dpr; mapCv.height=MAPH*dpr; mctx=mapCv.getContext('2d'); mctx.setTransform(dpr,0,0,dpr,0,0);
+  terrLayer=document.createElement('canvas'); terrLayer.width=MAPW*dpr; terrLayer.height=MAPH*dpr;
+  const c=terrLayer.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0);
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) drawTile(c,x,y,G.tiles[idx(x,y)]);
+  drawRoads(c);
+  c.strokeStyle='rgba(40,30,15,.06)'; c.lineWidth=1;
+  for(let x=0;x<=MW;x++){c.beginPath(); c.moveTo(x*TS+.5,0); c.lineTo(x*TS+.5,MAPH); c.stroke();}
+  for(let y=0;y<=MH;y++){c.beginPath(); c.moveTo(0,y*TS+.5); c.lineTo(MAPW,y*TS+.5); c.stroke();}
+  const g=c.createRadialGradient(MAPW/2,MAPH/2,MAPH*.45,MAPW/2,MAPH/2,MAPW*.65); g.addColorStop(0,'rgba(60,40,10,0)'); g.addColorStop(1,'rgba(60,40,10,.22)');
+  c.fillStyle=g; c.fillRect(0,0,MAPW,MAPH);
+}
+function tree(c,x,y,s=1){ c.fillStyle='#5b4630'; c.fillRect(x-.9*s,y+3*s,1.8*s,3*s); c.fillStyle='#4a6a33'; c.beginPath(); c.moveTo(x,y-7*s); c.lineTo(x+5*s,y+3.5*s); c.lineTo(x-5*s,y+3.5*s); c.closePath(); c.fill(); c.fillStyle='rgba(255,255,230,.14)'; c.beginPath(); c.moveTo(x,y-7*s); c.lineTo(x-1*s,y+3.5*s); c.lineTo(x-5*s,y+3.5*s); c.closePath(); c.fill(); }
+function hillShape(c,x,y,w){ c.fillStyle='#ad935a'; c.beginPath(); c.ellipse(x,y,w,w*.62,0,Math.PI,0); c.fill(); c.strokeStyle='#7a6235'; c.lineWidth=1.2; c.beginPath(); c.ellipse(x,y,w,w*.62,0,Math.PI,0); c.stroke(); c.fillStyle='rgba(255,250,220,.25)'; c.beginPath(); c.ellipse(x-w*.3,y-w*.2,w*.3,w*.18,-.4,0,Math.PI*2); c.fill(); }
+function mountain(c,x,y,w,h){ c.fillStyle='#857967'; c.beginPath(); c.moveTo(x-w,y); c.lineTo(x,y-h); c.lineTo(x+w,y); c.closePath(); c.fill(); c.fillStyle='#b4a995'; c.beginPath(); c.moveTo(x-w,y); c.lineTo(x,y-h); c.lineTo(x-w*.15,y); c.closePath(); c.fill(); c.fillStyle='#f2eee3'; c.beginPath(); c.moveTo(x,y-h); c.lineTo(x+w*.32,y-h*.62); c.lineTo(x+w*.08,y-h*.68); c.lineTo(x-w*.12,y-h*.58); c.lineTo(x-w*.3,y-h*.66); c.closePath(); c.fill(); c.strokeStyle='#5d5243'; c.lineWidth=1; c.beginPath(); c.moveTo(x-w,y); c.lineTo(x,y-h); c.lineTo(x+w,y); c.stroke(); }
+function drawTile(c,x,y,t){
+  const px=x*TS, py=y*TS;
+  c.fillStyle=TCOL[t]; c.fillRect(px,py,TS,TS);
+  for(let k=0;k<7;k++){ c.fillStyle=k%2?'rgba(70,50,20,.09)':'rgba(255,250,225,.12)'; c.fillRect(px+th(x,y,k)*TS,py+th(x,y,k+20)*TS,1.6,1.6); }
+  if(t===T.FOREST){ for(let k=0;k<5;k++) tree(c,px+6+th(x,y,k+40)*(TS-12),py+9+th(x,y,k+50)*(TS-16),.9); }
+  else if(t===T.HILL){ hillShape(c,px+TS*.32,py+TS*.66,9); hillShape(c,px+TS*.7,py+TS*.5,8); }
+  else if(t===T.MOUNT){ mountain(c,px+TS*.62,py+TS*.85,11,19); mountain(c,px+TS*.36,py+TS*.92,12,24); }
+  else if(t===T.WATER){ c.strokeStyle='#5e899b'; c.lineWidth=1.2; for(let k=0;k<3;k++){ const wx=px+4+th(x,y,k+60)*(TS-14), wy=py+6+k*9; c.beginPath(); c.moveTo(wx,wy); c.quadraticCurveTo(wx+3,wy-3,wx+6,wy); c.quadraticCurveTo(wx+9,wy+3,wx+12,wy); c.stroke(); } }
+  else if(t===T.SWAMP){ c.fillStyle='#7d9a92'; for(let k=0;k<3;k++){ c.beginPath(); c.ellipse(px+6+th(x,y,k+70)*(TS-12),py+8+th(x,y,k+80)*(TS-14),5,2.2,0,0,Math.PI*2); c.fill(); }
+    c.strokeStyle='#55663a'; c.lineWidth=1.1; for(let k=0;k<5;k++){ const rx=px+4+th(x,y,k+90)*(TS-8), ry=py+10+th(x,y,k+95)*(TS-14); c.beginPath(); c.moveTo(rx,ry); c.lineTo(rx-1,ry-6); c.stroke(); } }
+}
+function drawRoads(c){
+  const isR=(x,y)=>inMap(x,y)&&(G.road[idx(x,y)]||CT[idx(x,y)]!==undefined);
+  const segs=[];
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){ if(!isR(x,y)) continue;
+    for(const [dx,dy] of [[1,0],[0,1]]){ const nx=x+dx, ny=y+dy; if(!isR(nx,ny)) continue; if(!G.road[idx(x,y)]&&!G.road[idx(nx,ny)]) continue; segs.push([x,y,nx,ny]); } }
+  c.lineCap='round';
+  [[6,'#7d5d36'],[3,'#c2a170']].forEach(([w,col])=>{ c.strokeStyle=col; c.lineWidth=w; for(const s of segs){ c.beginPath(); c.moveTo(s[0]*TS+TS/2,s[1]*TS+TS/2); c.lineTo(s[2]*TS+TS/2,s[3]*TS+TS/2); c.stroke(); } });
+  for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){ const j=idx(x,y); if(G.road[j]&&G.tiles[j]===T.WATER){ c.fillStyle='#8a6a40'; c.fillRect(x*TS+5,y*TS+9,TS-10,TS-18); c.strokeStyle='#5b4228'; c.lineWidth=1; for(let k=7;k<TS-6;k+=4){c.beginPath(); c.moveTo(x*TS+k,y*TS+9); c.lineTo(x*TS+k,y*TS+TS-9); c.stroke();} } }
+}
+function drawCity(c,city){
+  const px=city.x*TS, py=city.y*TS, col=FAC[city.owner].color;
+  c.fillStyle='rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(px+TS/2,py+TS-4,13,4,0,0,Math.PI*2); c.fill();
+  c.fillStyle=col; c.beginPath(); c.ellipse(px+TS/2,py+TS-6,14,5,0,0,Math.PI*2); c.fill();
+  const stone='#dcd3c0', dark='#8f8572';
+  c.fillStyle=stone; c.strokeStyle='#4b4335'; c.lineWidth=1.1;
+  c.fillRect(px+8,py+13,16,13); c.strokeRect(px+8.5,py+13.5,15,12);
+  c.fillRect(px+4,py+9,7,17); c.strokeRect(px+4.5,py+9.5,6,16);
+  c.fillRect(px+21,py+9,7,17); c.strokeRect(px+21.5,py+9.5,6,16);
+  c.fillStyle=stone; [[4,7],[8,7],[21,7],[25,7]].forEach(([dx,dy])=>{c.fillRect(px+dx,py+dy,3,3); c.strokeRect(px+dx+.5,py+dy+.5,2,2);});
+  c.fillStyle=dark; c.beginPath(); c.moveTo(px+13,py+26); c.lineTo(px+13,py+20); c.arc(px+16,py+20,3,Math.PI,0); c.lineTo(px+19,py+26); c.closePath(); c.fill();
+  c.strokeStyle='#3b3328'; c.lineWidth=1.2; c.beginPath(); c.moveTo(px+16,py+13); c.lineTo(px+16,py+2); c.stroke();
+  c.fillStyle=col; c.beginPath(); c.moveTo(px+16,py+2); c.lineTo(px+26,py+4.5); c.lineTo(px+16,py+7.5); c.closePath(); c.fill();
+  for(let k=0;k<city.bld.walls;k++){ c.fillStyle='#4b4335'; c.fillRect(px+10+k*4,py+15.5,2.5,2.5); }
+  c.font='700 11px "Alegreya Sans", system-ui, sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+  const ly=city.y>=MH-1?py-5:py+TS+7;
+  c.lineWidth=3.5; c.strokeStyle='rgba(245,240,225,.92)'; c.strokeText(city.name,px+TS/2,ly);
+  c.fillStyle='#231c12'; c.fillText(city.name,px+TS/2,ly);
+}
+function drawArmy(c,a){
+  const px=a.x*TS, py=a.y*TS, col=FAC[a.owner].color, onCity=CT[idx(a.x,a.y)]!==undefined;
+  const dim=a.owner==='player'&&(a.mp<=0||a.done);
+  c.save(); if(dim) c.globalAlpha=.6;
+  if(onCity){
+    const sx=px+TS-13, sy=py+TS-17;
+    c.fillStyle=col; c.strokeStyle='#f1ead8'; c.lineWidth=1.5;
+    c.beginPath(); c.moveTo(sx,sy); c.lineTo(sx+12,sy); c.lineTo(sx+12,sy+8); c.quadraticCurveTo(sx+12,sy+14,sx+6,sy+16); c.quadraticCurveTo(sx,sy+14,sx,sy+8); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#fff'; c.font='700 9px "Alegreya Sans", system-ui, sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(a.units.length,sx+6,sy+7);
+    if(a.hero){ star(c,sx+6,sy-3,3.5,'#e8c35a'); }
+  } else {
+    c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(px+TS/2,py+TS-4,10,3.5,0,0,Math.PI*2); c.fill();
+    c.strokeStyle='#3b2f20'; c.lineWidth=2; c.beginPath(); c.moveTo(px+9,py+TS-4); c.lineTo(px+9,py+4); c.stroke();
+    c.fillStyle=col; c.strokeStyle='#f1ead8'; c.lineWidth=1.3;
+    c.beginPath(); c.moveTo(px+10,py+5); c.lineTo(px+27,py+5); c.lineTo(px+24,py+11.5); c.lineTo(px+27,py+18); c.lineTo(px+10,py+18); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#fff'; c.font='700 11px "Alegreya Sans", system-ui, sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+    if(a.owner==='beast'){ c.strokeStyle='#e9e1c8'; c.lineWidth=1.4; for(let k=0;k<3;k++){c.beginPath(); c.moveTo(px+13+k*4,py+15); c.lineTo(px+16+k*4,py+8); c.stroke();} }
+    else c.fillText(a.units.length,px+18,py+11.8);
+    if(a.hero) star(c,px+9,py+3,4,'#e8c35a');
+  }
+  c.restore();
+}
+function star(c,x,y,r,col){ c.fillStyle=col; c.strokeStyle='#5a4310'; c.lineWidth=.8; c.beginPath(); for(let i=0;i<10;i++){const rr=i%2?r*.45:r, an=-Math.PI/2+i*Math.PI/5; c.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr);} c.closePath(); c.fill(); c.stroke(); }
+function render(){
+  if(!G||!mctx) return;
+  const c=mctx; c.clearRect(0,0,MAPW,MAPH); c.drawImage(terrLayer,0,0,MAPW,MAPH);
+  if(sel&&reach&&sel.mp>0){
+    c.fillStyle='rgba(255,252,230,.28)';
+    for(let j=0;j<MW*MH;j++){ if(reach.dist[j]<=sel.mp&&reach.dist[j]>0){ const x=j%MW, y=(j/MW)|0, o=armyAtXY(x,y), ct=cityAtXY(x,y);
+      if((o&&o.owner!=='player')||(ct&&ct.owner!=='player')) continue; c.fillRect(x*TS,y*TS,TS,TS);} }
+  }
+  G.cities.forEach(ct=>drawCity(c,ct));
+  if(sel&&reach&&sel.mp>0){
+    c.strokeStyle='#c0261a'; c.lineWidth=2.5; c.setLineDash([5,3]);
+    const tg=new Set();
+    G.armies.forEach(o=>{ if(o.owner!=='player'&&reach.dist[idx(o.x,o.y)]<=sel.mp+9) tg.add(idx(o.x,o.y)); });
+    G.cities.forEach(ct=>{ if(ct.owner!=='player'&&reach.dist[idx(ct.x,ct.y)]<=sel.mp+9) tg.add(idx(ct.x,ct.y)); });
+    tg.forEach(j=>{ if(reach.dist[j]===Infinity) return; const prevJ=reach.prev[j]; if(prevJ<0) return; if(reach.dist[prevJ]>sel.mp) return; const x=j%MW,y=(j/MW)|0; c.strokeRect(x*TS+2,y*TS+2,TS-4,TS-4); });
+    c.setLineDash([]);
+  }
+  G.armies.forEach(a=>drawArmy(c,a));
+  if(sel){ c.strokeStyle='#ffd54a'; c.lineWidth=3; c.strokeRect(sel.x*TS+1.5,sel.y*TS+1.5,TS-3,TS-3); c.strokeStyle='#5a4310'; c.lineWidth=1; c.strokeRect(sel.x*TS+.5,sel.y*TS+.5,TS-1,TS-1); }
+  if(sel&&hover&&!busy&&!(hover.x===sel.x&&hover.y===sel.y)){
+    const p=planPath(sel,hover.x,hover.y);
+    if(p){ let mp=sel.mp, first=true;
+      for(const j of p){ const cst=moveCost(j); const ok=cst<=mp||(first&&mp>=armyMaxMP(sel)); if(ok) mp-=cst; else mp=-1; first=false;
+        const x=j%MW,y=(j/MW)|0; c.fillStyle=mp>=0?'#1f5a1f':'rgba(60,50,40,.55)'; c.beginPath(); c.arc(x*TS+TS/2,y*TS+TS/2,mp>=0?4:3,0,Math.PI*2); c.fill();
+        c.strokeStyle='#fff'; c.lineWidth=1; c.stroke(); } }
+  }
+  if(hover){ c.strokeStyle='rgba(30,20,10,.65)'; c.lineWidth=1.5; c.strokeRect(hover.x*TS+.75,hover.y*TS+.75,TS-1.5,TS-1.5); }
+  updateHUD();
+}
+
+/* =========================================================
+   HUD & SIDE PANEL
+   ========================================================= */
+function moraleWord(m){return m<25?'Mutinous':m<45?'Low':m<60?'Steady':m<80?'High':'Fervent';}
+function updateHUD(){
+  const P=G.fac.player, f=forecast();
+  $('sDate').textContent=`${MONTHS[G.turn%12]}, year ${Math.floor(G.turn/12)+1} \u2014 ${season()}`;
+  $('sGold').textContent=Math.round(P.gold); $('sGoldF').textContent=`(${sgn(f.gold)}/mo)`;
+  $('sFood').textContent=Math.round(P.food); $('sFoodF').textContent=`(${sgn(f.food)}/mo)`;
+  $('sMorale').textContent=`${moraleWord(G.morale)} (${Math.round(G.morale)})`;
+  // selection
+  let h='';
+  if(sel){
+    const a=sel, ct=cityAtXY(a.x,a.y);
+    h+=`<div class="card"><h3>${esc(armyName(a))}</h3>
+      <div class="soft">${a.hero?`Commander level ${a.hero.level}`:'No commander'} \u2014 movement ${Math.max(0,a.mp)}/${armyMaxMP(a)}${a.done?' (resting)':''}</div>
+      <div style="margin-top:.4rem">${a.units.map(u=>`<div class="unitline"><span>${UT[u.type].name}</span><span class="soft">${u.men}/${UT[u.type].men} \u00b7 ${LVLS[lvlOf(u.xp)].n}</span></div>`).join('')||'<div class="soft">No soldiers</div>'}</div>
+      <div class="btnrow"><button data-act="roster">Roster<kbd>I</kbd></button>${ct&&ct.owner==='player'?`<button data-act="opencity" data-city="${ct.id}">${esc(ct.name)}<kbd>C</kbd></button>`:''}<button data-act="rest">Rest<kbd>F</kbd></button><button data-act="next">Next<kbd>Tab</kbd></button></div></div>`;
+  } else {
+    h+=`<div class="card"><h3>Your orders</h3><p class="soft" style="margin:0">Click one of your blue banners to select an army, or click a city you own to manage it. Press Tab to cycle armies.</p>
+      <div class="btnrow"><button data-act="next">Select army<kbd>Tab</kbd></button><button data-act="opencity" data-city="${homeCity().id}">${esc(homeCity().name)}<kbd>C</kbd></button></div></div>`;
+  }
+  $('selInfo').innerHTML=h;
+  // hover
+  let hv='';
+  if(hover){
+    const j=idx(hover.x,hover.y), ct=cityAtXY(hover.x,hover.y), o=armyAtXY(hover.x,hover.y);
+    hv+=`<div class="card"><b>${G.road[j]&&!ct?'Road through '+TNAME[G.tiles[j]].toLowerCase():ct?'City':TNAME[G.tiles[j]]}</b>${moveCost(j)!==Infinity?` <span class="soft">\u2014 move cost ${moveCost(j)}</span>`:' <span class="soft">\u2014 impassable</span>'}`;
+    if(ct){ hv+=`<div><b>${esc(ct.name)}</b> \u2014 ${FAC[ct.owner].name}</div>`;
+      hv+=ct.owner==='player'?`<div class="soft">Population ${ct.pop}, happiness ${Math.round(ct.happy)}, tax ${ct.tax}%</div>`:`<div class="soft">About ${Math.round(ct.pop/100)*100} people, walls level ${ct.bld.walls}</div>`;
+      if(ct.name==='Mirewood'&&ct.owner==='free') hv+=`<div class="soft">Lady Ysolde\u2019s seat. At 85+ friendship she may join you without a fight.</div>`; }
+    if(o){ hv+=`<div style="margin-top:.3rem"><b>${esc(armyName(o))}</b> \u2014 ${o.owner==='player'?'yours':FAC[o.owner].name}, ${o.units.length} companies</div>`;
+      if(o.owner!=='player'&&sel){ const r=armyPower(sel)/Math.max(1,armyPower(o)); hv+=`<div class="soft">Your selected army looks ${powerWord(r)} them.</div>`; }
+      else if(o.owner!=='player') hv+=`<div class="soft">${o.units.slice(0,6).map(u=>UT[u.type].name).join(', ')}${o.units.length>6?'\u2026':''}</div>`; }
+    hv+='</div>';
+  }
+  $('hoverInfo').innerHTML=hv;
+  $('log').innerHTML=G.log.slice(-40).reverse().map(l=>`<li class="${l.cls}"><span class="t">${l.t}</span>${esc(l.msg)}</li>`).join('');
+}
+
+/* =========================================================
+   CITY, ARMY, KINGDOM SCREENS
+   ========================================================= */
+function rosterHTML(a,city){
+  const P=G.fac.player;
+  if(!a) return `<p class="soft">No army is stationed here. Recruit a company to form a garrison.</p>`;
+  const rows=a.units.map(u=>{ const t=UT[u.type], lv=lvlOf(u.xp);
+    let acts='';
+    if(city){
+      const tc=trainCost(), cap=trainCap(city);
+      acts+=`<button class="mini" data-act="train" data-army="${a.id}" data-unit="${u.id}" ${u.xp>=cap||P.gold<tc?'disabled':''} title="+10 experience, up to ${cap} here">Train ${tc}g</button> `;
+      const ec=equipCap(city);
+      acts+=`<button class="mini" data-act="arm" data-army="${a.id}" data-unit="${u.id}" ${u.arm>=ec||P.gold<equipCost(u,'arm')?'disabled':''}>Armor ${u.arm>=ec?'max':equipCost(u,'arm')+'g'}</button> `;
+      acts+=`<button class="mini" data-act="wpn" data-army="${a.id}" data-unit="${u.id}" ${u.wpn>=ec||P.gold<equipCost(u,'wpn')?'disabled':''}>Weapons ${u.wpn>=ec?'max':equipCost(u,'wpn')+'g'}</button> `;
+      if(u.men<t.men) acts+=`<button class="mini" data-act="refill" data-army="${a.id}" data-unit="${u.id}" ${P.gold<1?'disabled':''}>Refill ${refillCost(u)}g</button> `;
+    }
+    acts+=`<button class="mini" data-act="disband" data-army="${a.id}" data-unit="${u.id}">Disband</button>`;
+    return `<tr><td><input type="checkbox" class="splitchk" value="${u.id}" aria-label="Select ${t.name}"></td><td><b>${t.name}</b><div class="soft" style="font-size:.82rem">${t.desc||''}</div></td>
+      <td class="num">${u.men}/${t.men}</td><td>${LVLS[lv].n} <span class="soft">(${u.xp})</span></td><td class="num">${t.atk+u.wpn}/${t.def+u.arm}</td><td>${acts}</td></tr>`; }).join('');
+  let heroRow=a.hero?`<p><b>Commander:</b> ${esc(a.hero.name)}${a.hero.lord?' (you)':''}, level ${a.hero.level} <span class="soft">(+${Math.floor((a.hero.level+1)/2)} attack, +${Math.floor(a.hero.level/2)} defense to every company)</span></p>`
+    :`<p><b>Commander:</b> none. ${city?`<button class="mini" data-act="hire" data-army="${a.id}" ${P.gold<300?'disabled':''}>Hire a captain (300g)</button>`:''} ${G.reserve.length?`<button class="mini" data-act="appoint" data-army="${a.id}">Appoint ${esc(G.reserve[0].name)}</button>`:''}</p>`;
+  return `${heroRow}<div class="tbl-wrap"><table><thead><tr><th></th><th>Company</th><th class="num">Men</th><th>Rank</th><th class="num">Atk/Def</th><th>Orders</th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="soft">No companies.</td></tr>'}</tbody></table></div>
+    <div class="btnrow"><button data-act="split" data-army="${a.id}" ${a.units.length<1?'disabled':''}>March out the ticked companies as a new army</button>
+    ${a.hero?`<label style="display:flex;align-items:center;gap:.3rem"><input type="checkbox" id="splitHero"> commander leads them</label>`:''}</div>`;
+}
+function openCity(c){
+  modalCity=c; modalArmy=null;
+  const P=G.fac.player, a=armyAtXY(c.x,c.y), g=a&&a.owner==='player'?a:null;
+  const inc=Math.round(cityIncome(c)), fp=Math.round(cityFoodProd(c)), fcn=Math.round(cityFoodCons(c));
+  const avail=RECRUITABLE.filter(t=>canRecruitIn(c,t));
+  const blds=Object.keys(BLD).map(k=>{ const b=BLD[k], l=c.bld[k], max=l>=b.max, cost=max?0:b.cost[l];
+    return `<div class="bld"><div><b>${b.name}</b> <span class="pips">${'\u25C6'.repeat(l)}${'\u25C7'.repeat(b.max-l)}</span></div>
+      <button class="mini" data-act="build" data-k="${k}" ${max||c.built||P.gold<cost?'disabled':''}>${max?'Complete':`Build ${cost}g`}</button><div class="d">${b.desc}</div></div>`; }).join('');
+  const recs=avail.map((t,i)=>{const u=UT[t]; return `<tr><td><kbd>${i+1}</kbd></td><td><b>${u.name}</b></td><td class="num">${u.atk}/${u.def}</td><td class="num">${u.men}</td><td class="num">${u.cost}g</td><td class="num">${u.up}g</td>
+    <td><button class="mini" data-act="recruit" data-t="${t}" ${P.gold<u.cost||(g&&g.units.length>=12)||c.pop<u.men+300?'disabled':''}>Recruit</button></td></tr>`;}).join('');
+  const locked=RECRUITABLE.filter(t=>!canRecruitIn(c,t)).map(t=>{const r=UT[t].req; return `${UT[t].name} (${r[0]==='npc'?'Elder Brannagh 65+':BLD[r[0]].name+' '+r[1]})`;}).join(', ');
+  const tgt=Math.round(cityHappyTarget(c));
+  const html=`<div class="mhead"><h2>${esc(c.name)}</h2><span class="soft">Population ${c.pop}</span><button class="x" data-act="close">Close<kbd>Esc</kbd></button></div>
+   <div class="grid2">
+    <div>
+     <div class="sec"><h3>The town</h3>
+      <div>Happiness ${Math.round(c.happy)} <span class="soft">(heading toward ${tgt})</span></div><div class="bar happy"><i style="width:${c.happy}%"></i></div>
+      <div>Income <b class="gold">${inc} gold</b>/month \u2014 food ${fp} grown, ${fcn} eaten</div>
+      <div class="slider-row" style="margin-top:.6rem"><div class="top"><label for="taxR">Tax rate</label><output id="taxO">${c.tax}%</output></div>
+       <input id="taxR" type="range" min="0" max="50" step="5" value="${c.tax}"><div class="soft" style="font-size:.85rem">Higher taxes bring gold but sour the townsfolk. Below 15 happiness, cities may revolt.</div></div>
+     </div>
+     <div class="sec"><h3>Buildings</h3>${c.built?'<p class="soft" style="margin:.2rem 0">Builders are busy until next month.</p>':''}${blds}</div>
+    </div>
+    <div>
+     <div class="sec"><h3>Recruit</h3><div class="tbl-wrap"><table><thead><tr><th></th><th>Troop</th><th class="num">Atk/Def</th><th class="num">Men</th><th class="num">Cost</th><th class="num">Wages</th><th></th></tr></thead><tbody>${recs}</tbody></table></div>
+      ${locked?`<p class="soft" style="font-size:.85rem">Locked: ${locked}.</p>`:''}</div>
+    </div>
+   </div>
+   <div class="sec"><h3>Army in ${esc(c.name)}</h3>${rosterHTML(g,c)}</div>`;
+  const sc=$('modal').querySelector('.mcard')?.scrollTop||0;
+  showModal(html,{wide:true,kind:'city',keepFocus:modalKind==='city'});
+  const card=$('modal').querySelector('.mcard'); if(card) card.scrollTop=sc;
+  const tr=$('taxR'); tr.addEventListener('input',()=>{ c.tax=+tr.value; $('taxO').textContent=c.tax+'%'; });
+  tr.addEventListener('change',()=>{ openCity(c); render(); });
+}
+function openArmy(a){
+  modalArmy=a; modalCity=null;
+  const ct=cityAtXY(a.x,a.y), inCity=ct&&ct.owner==='player'?ct:null;
+  const sc=$('modal').querySelector('.mcard')?.scrollTop||0;
+  showModal(`<div class="mhead"><h2>${esc(armyName(a))}</h2><button class="x" data-act="close">Close<kbd>Esc</kbd></button></div>
+    ${inCity?`<p class="soft">Stationed in ${esc(inCity.name)}. Training and equipment are available here.</p>`:`<p class="soft">In the field. Return to one of your cities to train, equip or refill companies.</p>`}
+    ${rosterHTML(a,inCity)}`,{wide:true,kind:'army',keepFocus:modalKind==='army'});
+  const card=$('modal').querySelector('.mcard'); if(card) card.scrollTop=sc;
+}
+function openKingdom(){
+  const P=G.fac.player, f=forecast(), sellP=G.npc.selka>=70?60:50, buyP=G.npc.selka>=70?90:110;
+  const cities=myCities().map(c=>`<tr><td><button class="mini" data-act="opencity" data-city="${c.id}">${esc(c.name)}</button></td><td class="num">${c.pop}</td><td class="num">${c.tax}%</td><td class="num">${Math.round(c.happy)}</td><td class="num">${Math.round(cityIncome(c))}</td><td class="num">${Math.round(cityFoodProd(c)-cityFoodCons(c))}</td></tr>`).join('');
+  const effects={odran:v=>v>=70?'Blessing: townsfolk happier everywhere':v<=25?'Preaching against you: townsfolk unhappier':'No special effect',
+    selka:v=>v>=70?'+15% tax income; better food prices':v<=25?'\u221215% tax income':'No special effect',
+    corvin:v=>v>=70?'Training costs 30g; morale rises':v<=25?'Morale sags':'No special effect',
+    ysolde:v=>{const mw=mirewood(); if(!mw||mw.owner!=='free') return mw&&mw.owner==='player'?'Mirewood is part of your realm':'Mirewood is lost to another lord'; return v>=85?'Ready to unite her house with yours':v<=15?'Arming Mirewood against you':'At 85+ she may join you peacefully';},
+    brannagh:v=>v>=65?'Hill Rangers can be recruited':v<=20?'Clan raiders strike your farms':'At 65+ Hill Rangers become available'};
+  const npcs=Object.keys(NPCS).map(k=>`<div style="margin-bottom:.6rem"><div><b>${NPCS[k].name}</b> <span class="soft">\u2014 ${NPCS[k].role}</span></div>
+    <div class="bar rel"><i style="width:${G.npc[k]}%"></i></div><div class="soft" style="font-size:.88rem">${relLabel(G.npc[k])} (${Math.round(G.npc[k])}) \u2014 ${effects[k](G.npc[k])}</div></div>`).join('');
+  const myP=myArmies().reduce((s,a)=>s+armyPower(a),0);
+  const facs=['iron','dusk'].map(fk=>{ const cs=G.cities.filter(c=>c.owner===fk).length, p=G.armies.filter(a=>a.owner===fk).reduce((s,a)=>s+armyPower(a),0);
+    return `<tr><td>${FAC[fk].name}</td><td class="num">${cs}</td><td>${cs||p?`Your forces are ${powerWord(myP/Math.max(1,p))} theirs`:'Destroyed'}</td><td>${G.truce[fk]>G.turn?`Truce until ${MONTHS[G.truce[fk]%12]}`:'At war'}</td></tr>`; }).join('')
+    +`<tr><td>Free cities</td><td class="num">${G.cities.filter(c=>c.owner==='free').length}</td><td colspan="2" class="soft">Neutral; they defend but never attack</td></tr>`;
+  const sc=$('modal').querySelector('.mcard')?.scrollTop||0;
+  showModal(`<div class="mhead"><h2>The realm of ${esc(G.lordName)}</h2><button class="x" data-act="close">Close<kbd>Esc</kbd></button></div>
+   <div class="grid2"><div>
+    <div class="sec"><h3>Treasury</h3><p style="margin:.2rem 0">Monthly: +${f.inc} taxes, \u2212${f.up} wages = <b class="gold">${sgn(f.gold)} gold</b>. Food ${sgn(f.food)}.</p>
+     <div class="btnrow"><button data-act="sellfood" ${P.food<100?'disabled':''}>Sell 100 food (+${sellP}g)</button><button data-act="buyfood" ${P.gold<buyP?'disabled':''}>Buy 100 food (\u2212${buyP}g)</button></div>
+     ${G.debts.length?`<p class="bad">Guild loan: ${G.debts[0].amount} gold due in ${MONTHS[G.debts[0].due%12]}.</p>`:''}</div>
+    <div class="sec"><h3>Cities</h3><div class="tbl-wrap"><table><thead><tr><th>City</th><th class="num">People</th><th class="num">Tax</th><th class="num">Happy</th><th class="num">Gold</th><th class="num">Food</th></tr></thead><tbody>${cities}</tbody></table></div></div>
+    <div class="sec"><h3>Rivals</h3><div class="tbl-wrap"><table><thead><tr><th>Faction</th><th class="num">Cities</th><th>Strength</th><th>Status</th></tr></thead><tbody>${facs}</tbody></table></div></div>
+   </div><div>
+    <div class="sec"><h3>Counselors and neighbors</h3>${npcs}</div>
+    <div class="sec"><h3>Record</h3><p style="margin:.2rem 0">Battles won ${G.stats.won}, lost ${G.stats.lost}. Cities taken ${G.stats.taken}. Captains in reserve: ${G.reserve.length?G.reserve.map(h=>esc(h.name)).join(', '):'none'}.</p></div>
+   </div></div>`,{wide:true,kind:'kingdom',keepFocus:modalKind==='kingdom'});
+  const card=$('modal').querySelector('.mcard'); if(card) card.scrollTop=sc;
+}
+function openHelp(){
+  showModal(`<div class="mhead"><h2>How to rule Valdor</h2><button class="x" data-act="close">Close<kbd>Esc</kbd></button></div>
+   <div class="mbody">
+   <p><b>Goal.</b> Bring every city in the province under your banner. You lose if your last city falls or your ruler dies in battle.</p>
+   <p><b>Each month</b> you move your armies and manage your cities, then end the month. Rivals march, taxes and wages are paid, food is grown and eaten, and events may call on you to decide.</p>
+   <p><b>Economy.</b> Taxes fund everything, but high taxes make townsfolk unhappy. Farms keep you fed through winter. Markets raise income. Buildings take a month each per city.</p>
+   <p><b>Armies.</b> Up to 12 companies and one commander. Train and equip companies in your cities; battles give experience (Green \u2192 Regular \u2192 Veteran \u2192 Elite \u2192 Legendary). Walk an army onto another of yours to merge them.</p>
+   <p><b>Counselors.</b> Bishop Odran, Selka Venn, Marshal Corvin, Lady Ysolde and Elder Brannagh each change the game at high or low friendship. Check the Kingdom screen.</p>
+   <h3>Map controls</h3>
+   <table><tbody>
+    <tr><td>Click your banner</td><td>Select an army (click again on a city to open it)</td></tr>
+    <tr><td>Click a square</td><td>March there; marching into enemies attacks them</td></tr>
+    <tr><td>Shift-click your other army</td><td>March onto it to merge the two armies</td></tr>
+    <tr><td>Right-click / Esc</td><td>Deselect</td></tr>
+    <tr><td>Arrow keys or W A S D</td><td>March the selected army one square</td></tr>
+    <tr><td>Tab or Space</td><td>Select the next army that can still move</td></tr>
+    <tr><td>C</td><td>Open the city under the selected army (or your home city)</td></tr>
+    <tr><td>I</td><td>Army roster</td></tr>
+    <tr><td>F</td><td>Rest the selected army for the month</td></tr>
+    <tr><td>K</td><td>Kingdom overview, counselors and trade</td></tr>
+    <tr><td>E</td><td>End the month</td></tr>
+    <tr><td>1\u20139</td><td>In a city, recruit the listed troop; in a choice, pick that answer</td></tr>
+   </tbody></table>
+   <h3>Battle controls</h3>
+   <table><tbody>
+    <tr><td>Click a company, then a lit square</td><td>Move it</td></tr>
+    <tr><td>Click a red-ringed enemy</td><td>Attack (melee companies walk up first if needed)</td></tr>
+    <tr><td>Arrow keys</td><td>Step the selected company; stepping into an enemy attacks</td></tr>
+    <tr><td>Tab / Space</td><td>Next company / finish this company</td></tr>
+    <tr><td>F / L</td><td>Shoot the nearest enemy / priests heal the most wounded neighbor</td></tr>
+    <tr><td>Enter</td><td>End your round</td></tr>
+    <tr><td>A / R</td><td>Auto-resolve the rest / retreat</td></tr>
+   </tbody></table>
+   <p class="soft">Woods add +2 defense, hills +1 (and +1 range for archers), mud \u22121. Defenders on city walls gain a large bonus. Spearmen punish cavalry; cavalry that charge two or more squares hit harder; mages ignore half of the target\u2019s armor.</p>
+   </div>`,{wide:true,kind:'help'});
+}
+function openMenu(){
+  showModal(`<div class="mhead"><h2>Menu</h2><button class="x" data-act="close">Close<kbd>Esc</kbd></button></div>
+    <p class="soft">Your game saves itself at the end of every month in this browser.</p>
+    <div class="choices"><button class="choice" data-act="save">Save now</button><button class="choice" data-act="theme">Switch light / dark interface</button><button class="choice" data-act="newgame">Abandon and start a new campaign</button></div>`,{kind:'menu'});
+}
+
+function handleAct(act,d){
+  if(!G) return;
+  const P=G.fac.player;
+  const army=d.army?G.armies.find(a=>a.id===+d.army):null;
+  const unit=army&&d.unit?army.units.find(u=>u.id===+d.unit):null;
+  const city=modalCity||(army?cityAtXY(army.x,army.y):null);
+  switch(act){
+    case 'close': hideModal(); render(); return;
+    case 'roster': if(sel) openArmy(sel); return;
+    case 'opencity': { const c=G.cities[+d.city]; if(c&&c.owner==='player') openCity(c); return; }
+    case 'rest': if(sel){sel.done=true; nextArmyAfterRest();} return;
+    case 'next': nextArmy(); return;
+    case 'save': saveGame(true); hideModal(); return;
+    case 'theme': { const r=document.documentElement, cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); r.dataset.theme=cur==='dark'?'light':'dark'; try{localStorage.setItem('valdor-theme',r.dataset.theme);}catch(e){} hideModal(); return; }
+    case 'newgame': hideModal(); if(G&&!G.over) clearSave(); G=null; sel=null; reach=null; showTitle(); return;
+    case 'build': { const k=d.k, l=city.bld[k]; if(city.built||l>=BLD[k].max) return; const cost=BLD[k].cost[l]; if(P.gold<cost) return;
+      P.gold-=cost; city.bld[k]++; city.built=true; log(`${city.name}: ${BLD[k].name} raised to level ${city.bld[k]}.`,'good'); break; }
+    case 'recruit': recruit(city,d.t); break;
+    case 'train': { if(!unit||!city) return; const tc=trainCost(); if(P.gold<tc||unit.xp>=trainCap(city)) return; P.gold-=tc; unit.xp=Math.min(trainCap(city),unit.xp+10); break; }
+    case 'arm': case 'wpn': { if(!unit||!city) return; const cost=equipCost(unit,act); if(P.gold<cost||unit[act]>=equipCap(city)) return; P.gold-=cost; unit[act]++; break; }
+    case 'refill': { if(!unit||!city) return; const t=UT[unit.type]; let miss=t.men-unit.men; const per=t.cost/t.men*.5; miss=Math.min(miss,Math.floor(P.gold/per),Math.max(0,city.pop-300)); if(miss<=0){toast('Not enough gold or townsfolk.'); return;}
+      P.gold-=Math.ceil(miss*per); unit.men+=miss; city.pop-=miss; break; }
+    case 'disband': { if(!unit) return; army.units=army.units.filter(u=>u!==unit); if(city&&city.owner==='player') city.pop+=Math.floor(unit.men/2);
+      if(!army.units.length&&!army.hero) removeArmy(army); log(`${UT[unit.type].name} disbanded.`); break; }
+    case 'hire': { if(!army||army.hero||P.gold<300) return; P.gold-=300; army.hero=newHero(); log(`${army.hero.name} takes command.`,'good'); break; }
+    case 'appoint': { if(!army||army.hero||!G.reserve.length) return; army.hero=G.reserve.shift(); log(`${army.hero.name} takes command.`); break; }
+    case 'split': {
+      if(!army) return; const ids=[...$('modal').querySelectorAll('.splitchk:checked')].map(c=>+c.value); const withHero=$('splitHero')?.checked;
+      if(!ids.length){toast('Tick the companies that should march out first.'); return;}
+      const s=freeAdjacent(army.x,army.y); if(!s){toast('No open ground nearby to march onto.'); return;}
+      const na=makeArmy('player',s[0],s[1],[],null); na.units=army.units.filter(u=>ids.includes(u.id)); army.units=army.units.filter(u=>!ids.includes(u.id));
+      if(withHero){na.hero=army.hero; army.hero=null;}
+      na.mp=Math.max(0,army.mp-2);
+      if(!army.units.length&&!army.hero) removeArmy(army);
+      sel=na; reach=computeReach(na); hideModal(); log('A new army marches out.'); render(); return; }
+    case 'sellfood': { if(P.food<100) return; P.food-=100; P.gold+=G.npc.selka>=70?60:50; break; }
+    case 'buyfood': { const pr=G.npc.selka>=70?90:110; if(P.gold<pr) return; P.gold-=pr; P.food+=100; break; }
+    default: return;
+  }
+  if(sel&&!G.armies.includes(sel)){sel=null; reach=null;}
+  if(sel) reach=computeReach(sel);
+  if(modalKind==='city'&&modalCity) openCity(modalCity);
+  else if(modalKind==='army'&&modalArmy){ if(G.armies.includes(modalArmy)) openArmy(modalArmy); else hideModal(); }
+  else if(modalKind==='kingdom') openKingdom();
+  render();
+}
+function nextArmyAfterRest(){ const list=myArmies().filter(a=>a.mp>0&&!a.done); if(list.length){sel=list[0]; reach=computeReach(sel);} else {sel=null; reach=null; toast('Every army is done. Press E to end the month.');} render(); }
+function recruit(c,t){
+  const P=G.fac.player, u=UT[t]; if(!c||!canRecruitIn(c,t)) return;
+  if(P.gold<u.cost){toast('Not enough gold.'); return;}
+  if(c.pop<u.men+300){toast('Too few townsfolk left to raise soldiers.'); return;}
+  let g=armyAtXY(c.x,c.y); if(g&&g.owner!=='player') return;
+  if(!g){g=makeArmy('player',c.x,c.y,[],null); g.mp=0;}
+  if(g.units.length>=12){toast('This army already has 12 companies.'); return;}
+  P.gold-=u.cost; c.pop-=u.men; g.units.push(newUnit(t)); log(`${c.name} raises a company of ${u.name}.`);
+}
+
+/* =========================================================
+   TACTICAL BATTLE UI
+   ========================================================= */
+const bcv=$('bcv'); let bctx=null;
+function runTacticalUI(){
+  return new Promise(async res=>{
+    $('battle').hidden=false;
+    const bd=Math.min(2,window.devicePixelRatio||1); bcv.width=BW*BTS*bd; bcv.height=BH*BTS*bd; bctx=bcv.getContext('2d'); bctx.setTransform(bd,0,0,bd,0,0);
+    const ps=B.playerSide, foe=ps===0?B.def:B.att;
+    const ct=cityAtXY(B.def.x,B.def.y);
+    $('bTitle').textContent=`${ps===0?'Attacking':'Defending against'} ${armyName(foe)}${B.siege?` \u2014 siege of ${ct?ct.name:''}`:''}`;
+    blog(B.siege?'The battle lines form before the walls.':'The battle lines form.');
+    drawBattle(); updateBattleUI();
+    await battleLoop();
+    drawBattle(); updateBattleUI();
+    await sleep(500);
+    $('battle').hidden=true;
+    res();
+  });
+}
+function bAutoSelect(){ if(B.sel&&!B.sel.acted&&B.sel.u.men>0){B.reach=bReach(B.sel); return;} const n=balive(B.playerSide).find(b=>!b.acted); B.sel=n||null; B.reach=n?bReach(n):null; }
+function bPlayerTurnActive(){return B&&B.render&&!B.autoRest&&B.turnSide===B.playerSide&&B.resolveTurn&&!B.over;}
+function bAfter(){
+  if(B.over){ if(B.resolveTurn) B.resolveTurn(); return; }
+  if(B.sel&&(B.sel.acted||B.sel.u.men<=0)) B.sel=null;
+  bAutoSelect(); drawBattle(); updateBattleUI();
+  if(!balive(B.playerSide).some(b=>!b.acted)){ setTimeout(()=>{ if(bPlayerTurnActive()&&!balive(B.playerSide).some(b=>!b.acted)) B.resolveTurn(); },350); }
+}
+function bAttackTargets(bu){
+  const out=new Set(); if(!bu||bu.acted) return out;
+  const en=balive(1-bu.side);
+  if(bu.t.rng>1){ en.forEach(e=>{ if(cheb(bu,e)<=bRange(bu)) out.add(e); }); return out; }
+  en.forEach(e=>{ if(cheb(bu,e)===1){out.add(e); return;} if(B.reach) for(const [j] of B.reach){ const x=j%BW,y=(j/BW)|0; if(Math.max(Math.abs(x-e.x),Math.abs(y-e.y))===1&&!bAt(x,y)){out.add(e); break;} } });
+  return out;
+}
+function bClick(cx,cy){
+  if(!bPlayerTurnActive()) return;
+  const u=bAt(cx,cy), s=B.sel;
+  if(u&&u.side===B.playerSide){
+    if(s&&s.t.heal&&!s.acted&&u!==s&&cheb(s,u)===1&&u.u.men<u.t.men){bHeal(s,u); bAfter(); return;}
+    B.sel=u; B.reach=u.acted?null:bReach(u); drawBattle(); updateBattleUI(); return;
+  }
+  if(!s||s.acted) return;
+  if(u){
+    const d=cheb(s,u);
+    if(s.t.rng>1){ if(d<=bRange(s)){bDoAttack(s,u); bAfter();} else toast('Out of range.'); return; }
+    if(d===1){bDoAttack(s,u); bAfter(); return;}
+    let best=null;
+    if(B.reach) for(const [j,v] of B.reach){ const x=j%BW,y=(j/BW)|0; if(Math.max(Math.abs(x-u.x),Math.abs(y-u.y))===1&&!bAt(x,y)){ const sc=v.c-bTerrDef(x,y)*.3; if(!best||sc<best.sc) best={j,sc}; } }
+    if(best){bMoveTo(s,best.j,B.reach); bDoAttack(s,u); bAfter();} else toast('That enemy is out of reach.');
+    return;
+  }
+  const j=cy*BW+cx;
+  if(B.reach&&B.reach.has(j)&&!(cx===s.x&&cy===s.y)){ bMoveTo(s,j,B.reach); B.reach=bReach(s); if(s.mp<=0&&!bAttackTargets(s).size){s.acted=true; bAfter(); return;} drawBattle(); updateBattleUI(); }
+}
+function bStep(dx,dy){
+  if(!bPlayerTurnActive()||!B.sel||B.sel.acted) return;
+  const s=B.sel, nx=s.x+dx, ny=s.y+dy; if(nx<0||ny<0||nx>=BW||ny>=BH) return;
+  const o=bAt(nx,ny);
+  if(o&&o.side!==s.side){ if(s.t.rng===1||cheb(s,o)<=bRange(s)){bDoAttack(s,o); bAfter();} return; }
+  if(o) return;
+  const r=bReach(s), j=ny*BW+nx; if(r.has(j)&&r.get(j).steps===1){ bMoveTo(s,j,r); B.reach=bReach(s); drawBattle(); updateBattleUI(); } else toast('Not enough movement.');
+}
+function bFire(){
+  if(!bPlayerTurnActive()||!B.sel||B.sel.acted) return; const s=B.sel;
+  if(s.t.rng<=1){toast('This company has no ranged attack.'); return;}
+  const inR=balive(1-s.side).filter(e=>cheb(s,e)<=bRange(s)); if(!inR.length){toast('No enemy in range.'); return;}
+  inR.sort((a,b)=>bScoreTarget(s,b,s.x,s.y)-bScoreTarget(s,a,s.x,s.y)); bDoAttack(s,inR[0]); bAfter();
+}
+function bHealKey(){
+  if(!bPlayerTurnActive()||!B.sel||B.sel.acted) return; const s=B.sel;
+  if(!s.t.heal){toast('Only priests can heal.'); return;}
+  const w=balive(s.side).filter(o=>o!==s&&cheb(o,s)===1&&o.u.men<o.t.men).sort((a,b)=>a.u.men/a.t.men-b.u.men/b.t.men)[0];
+  if(!w){toast('No wounded company next to the priests.'); return;} bHeal(s,w); bAfter();
+}
+function bNext(){ if(!bPlayerTurnActive()) return; const l=balive(B.playerSide).filter(b=>!b.acted); if(!l.length) return; const i=l.indexOf(B.sel); B.sel=l[(i+1)%l.length]; B.reach=bReach(B.sel); drawBattle(); updateBattleUI(); }
+function bWait(){ if(!bPlayerTurnActive()||!B.sel) return; B.sel.acted=true; bAfter(); }
+function bEndRound(){ if(bPlayerTurnActive()) B.resolveTurn(); }
+function bAutoAll(){ if(!B||B.over||!B.render) return; B.autoRest=true; blog('You hand command to your captains.'); if(B.resolveTurn) B.resolveTurn(); }
+async function bRetreat(){
+  if(!bPlayerTurnActive()) return;
+  B.over=true; B.winner=1-B.playerSide; B.retreat=B.playerSide; blog('You sound the retreat!','bad'); B.resolveTurn();
+}
+function drawBattle(){
+  if(!bctx||!B) return; const c=bctx, W=BW*BTS, H=BH*BTS;
+  c.clearRect(0,0,W,H);
+  for(let y=0;y<BH;y++) for(let x=0;x<BW;x++){ const t=bT(x,y), px=x*BTS, py=y*BTS;
+    c.fillStyle=(x+y)%2?'#9db06a':'#a3b670'; c.fillRect(px,py,BTS,BTS);
+    if(t===BT.WOOD){ for(let k=0;k<4;k++) tree(c,px+10+th(x,y,k)*28,py+14+th(x,y,k+9)*24,1.2); }
+    else if(t===BT.HILL){ hillShape(c,px+BTS*.5,py+BTS*.72,17); }
+    else if(t===BT.ROCK){ c.fillStyle='#8a857a'; c.beginPath(); c.ellipse(px+20,py+28,13,10,.3,0,Math.PI*2); c.fill(); c.fillStyle='#a9a396'; c.beginPath(); c.ellipse(px+30,py+22,9,7,-.2,0,Math.PI*2); c.fill(); c.strokeStyle='#5d584e'; c.lineWidth=1; c.stroke(); }
+    else if(t===BT.WALL){ c.fillStyle='#b8ad98'; c.fillRect(px+4,py,BTS-8,BTS); c.strokeStyle='#6f6553'; c.lineWidth=1; for(let k=0;k<BTS;k+=8){ c.beginPath(); c.moveTo(px+4,py+k); c.lineTo(px+BTS-4,py+k); c.stroke(); c.beginPath(); c.moveTo(px+4+((k/8)%2?10:20),py+k); c.lineTo(px+4+((k/8)%2?10:20),py+k+8); c.stroke(); } }
+    else if(t===BT.MUD){ c.fillStyle='#8e7d55'; c.beginPath(); c.ellipse(px+24,py+24,18,12,0,0,Math.PI*2); c.fill(); c.fillStyle='rgba(120,150,150,.5)'; c.beginPath(); c.ellipse(px+20,py+22,6,3,0,0,Math.PI*2); c.fill(); }
+  }
+  c.strokeStyle='rgba(30,40,10,.12)'; c.lineWidth=1; for(let x=0;x<=BW;x++){c.beginPath(); c.moveTo(x*BTS+.5,0); c.lineTo(x*BTS+.5,H); c.stroke();} for(let y=0;y<=BH;y++){c.beginPath(); c.moveTo(0,y*BTS+.5); c.lineTo(W,y*BTS+.5); c.stroke();}
+  const active=bPlayerTurnActive();
+  if(active&&B.sel&&B.reach&&!B.sel.acted){ c.fillStyle='rgba(255,252,220,.38)'; for(const [j] of B.reach){ const x=j%BW,y=(j/BW)|0; if(x===B.sel.x&&y===B.sel.y) continue; c.fillRect(x*BTS+2,y*BTS+2,BTS-4,BTS-4);} }
+  const tg=active?bAttackTargets(B.sel):new Set();
+  for(const b of B.units){ if(b.u.men<=0) continue; drawToken(c,b,tg.has(b)); }
+  if(B.sel&&B.sel.u.men>0){ c.strokeStyle='#ffd54a'; c.lineWidth=3; c.strokeRect(B.sel.x*BTS+1.5,B.sel.y*BTS+1.5,BTS-3,BTS-3); }
+}
+function drawToken(c,b,target){
+  const px=b.x*BTS, py=b.y*BTS, army=bArmy(b), col=army.owner==='player'?FAC.player.color:FAC[army.owner].color;
+  c.save(); if(b.acted&&b.side===B.turnSide) c.globalAlpha=.55;
+  c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(px+24,py+42,15,4,0,0,Math.PI*2); c.fill();
+  c.fillStyle=col; c.strokeStyle='#f3ecd9'; c.lineWidth=2;
+  const cx=px+24, cy=py+20;
+  c.beginPath();
+  if(b.t.shape==='tri'){ c.moveTo(cx,cy-15); c.lineTo(cx+16,cy+13); c.lineTo(cx-16,cy+13); c.closePath(); }
+  else if(b.t.shape==='dia'){ c.moveTo(cx,cy-16); c.lineTo(cx+17,cy); c.lineTo(cx,cy+16); c.lineTo(cx-17,cy); c.closePath(); }
+  else if(b.t.shape==='circ'){ c.arc(cx,cy,15,0,Math.PI*2); }
+  else { c.rect(cx-15,cy-14,30,28); }
+  c.fill(); c.stroke();
+  c.fillStyle='#fff'; c.font='700 11px "Alegreya Sans", system-ui, sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(b.t.abbr,cx,cy+(b.t.shape==='tri'?4:1));
+  const frac=b.u.men/b.t.men; c.fillStyle='rgba(0,0,0,.45)'; c.fillRect(px+6,py+38,36,5); c.fillStyle=frac>.5?'#6fcf5a':frac>.25?'#e8c35a':'#e0583f'; c.fillRect(px+6,py+38,36*frac,5);
+  c.restore();
+  if(target){ c.strokeStyle='#d92b1c'; c.lineWidth=2.5; c.beginPath(); c.arc(cx,py+22,21,0,Math.PI*2); c.stroke(); }
+}
+function updateBattleUI(){
+  if(!B) return;
+  $('bRound').textContent=`Round ${Math.min(B.round,25)} of 25`;
+  const yours=B.turnSide===B.playerSide;
+  $('bTurn').textContent=B.over?(B.winner===B.playerSide?'Victory':'Defeat'):(B.autoRest?'Your captains command':(yours?'Your move':'The enemy moves'));
+  $('bTurn').className='turnflag '+(B.over?(B.winner===B.playerSide?'good':'bad'):(yours?'good':'bad'));
+  const s=B.sel; let h='';
+  const card=b=>{const a=bArmy(b), lb=LVLS[lvlOf(b.u.xp)].b; return `<div class="card"><b>${b.side===B.playerSide?'Your':'Enemy'} ${b.t.name}</b><div class="soft">${b.u.men}/${b.t.men} men \u2014 ${LVLS[lvlOf(b.u.xp)].n}</div>
+    <div>Attack ${b.t.atk+b.u.wpn+lb}${a.hero?' +'+Math.floor((a.hero.level+1)/2):''} \u2014 Defense ${b.t.def+b.u.arm+lb+bTerrDef(b.x,b.y)}${b.t.rng>1?` \u2014 Range ${bRange(b)}`:''}</div>
+    ${b.side===B.playerSide&&b.side===B.turnSide?`<div class="soft">${b.acted?'Finished this round':`Movement left ${b.mp}`}</div>`:''}</div>`;};
+  if(s&&s.u.men>0) h+=card(s);
+  else h+=`<div class="card soft">${yours&&!B.over?'Select a company to give it orders.':'Watching the field\u2026'}</div>`;
+  const mine=balive(B.playerSide).reduce((t,b)=>t+b.u.men,0), theirs=balive(1-B.playerSide).reduce((t,b)=>t+b.u.men,0);
+  h+=`<div class="soft">Your soldiers standing: <b>${mine}</b> \u2014 enemy: <b>${theirs}</b></div>`;
+  $('bUnit').innerHTML=h;
+  const act=bPlayerTurnActive();
+  ['bbNext','bbWait','bbFire','bbHeal','bbRetreat','bbEnd'].forEach(id=>$(id).disabled=!act);
+  $('bbAuto').disabled=!B.render||B.autoRest||B.over;
+  $('bLog').innerHTML=B.log.slice(0,40).map(l=>`<li class="${l.cls}">${esc(l.msg)}</li>`).join('');
+}
+bcv.addEventListener('click',e=>{ if(!B) return; const r=bcv.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left)/r.width*BW), y=Math.floor((e.clientY-r.top)/r.height*BH); if(x>=0&&y>=0&&x<BW&&y<BH) bClick(x,y); });
+bcv.addEventListener('mousemove',e=>{ if(!B) return; const r=bcv.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left)/r.width*BW), y=Math.floor((e.clientY-r.top)/r.height*BH); const u=bAt(x,y); bcv.title=u?`${bName(u)}: ${u.u.men}/${u.t.men} men`:''; });
+$('bbNext').onclick=bNext; $('bbWait').onclick=bWait; $('bbFire').onclick=bFire; $('bbHeal').onclick=bHealKey; $('bbAuto').onclick=bAutoAll; $('bbRetreat').onclick=bRetreat; $('bbEnd').onclick=bEndRound;
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+function tileFromEvent(e){ const r=mapCv.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left)/r.width*MW), y=Math.floor((e.clientY-r.top)/r.height*MH); return inMap(x,y)?{x,y}:null; }
+mapCv.addEventListener('mousemove',e=>{ if(!G) return; const t=tileFromEvent(e); if(!t){if(hover){hover=null; render();} return;} if(!hover||hover.x!==t.x||hover.y!==t.y){hover=t; render();} });
+mapCv.addEventListener('mouseleave',()=>{ hover=null; if(G) render(); });
+mapCv.addEventListener('contextmenu',e=>{ e.preventDefault(); sel=null; reach=null; render(); });
+mapCv.addEventListener('click',e=>{
+  if(!G||busy||G.over) return; const t=tileFromEvent(e); if(!t) return;
+  const a=armyAtXY(t.x,t.y), c=cityAtXY(t.x,t.y);
+  if(a&&a.owner==='player'&&!(e.shiftKey&&sel&&sel!==a)){ if(sel===a&&c&&c.owner==='player'){openCity(c); return;} sel=a; reach=computeReach(a); render(); return; }
+  if(sel){ if(t.x===sel.x&&t.y===sel.y) return; const p=planPath(sel,t.x,t.y); if(p) playerMove(sel,p); else toast('No route there.'); return; }
+  if(c&&c.owner==='player') openCity(c);
+});
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(!b||b.disabled) return; if(b.closest('#title')) return; handleAct(b.dataset.act,b.dataset); });
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key;
+  if(!$('battle').hidden&&B){
+    const map={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+    if(!$('modal').hidden) return;
+    if(map[k]){e.preventDefault(); bStep(...map[k]); return;}
+    if(k==='Tab'){e.preventDefault(); bNext(); return;}
+    if(k===' '){e.preventDefault(); bWait(); return;}
+    if(k==='Enter'){e.preventDefault(); bEndRound(); return;}
+    const lk=k.toLowerCase();
+    if(lk==='f') bFire(); else if(lk==='l') bHealKey(); else if(lk==='a') bAutoAll(); else if(lk==='r') bRetreat(); else if(k==='Escape'){ if(B.sel){B.sel=null; B.reach=null; drawBattle(); updateBattleUI();} }
+    return;
+  }
+  if(!$('modal').hidden){
+    if(modalChoice&&/^[1-9]$/.test(k)){e.preventDefault(); modalChoice(+k-1); return;}
+    if(k==='Escape'&&modalClosable){e.preventDefault(); hideModal(); render(); return;}
+    if(modalKind==='city'&&modalCity&&/^[1-9]$/.test(k)&&document.activeElement.tagName!=='INPUT'){ const av=RECRUITABLE.filter(t=>canRecruitIn(modalCity,t)); const t=av[+k-1]; if(t){recruit(modalCity,t); openCity(modalCity); render();} return; }
+    return;
+  }
+  if(!G||$('game').hidden||G.over) return;
+  if(document.activeElement&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+  const lk=k.length===1?k.toLowerCase():k;
+  if(dirs[lk]){ e.preventDefault(); if(busy) return; if(!sel){nextArmy(); return;} const nx=sel.x+dirs[lk][0], ny=sel.y+dirs[lk][1]; if(inMap(nx,ny)) playerMove(sel,[idx(nx,ny)]); return; }
+  if(busy) return;
+  if(k==='Tab'||k===' '){e.preventDefault(); nextArmy(); return;}
+  if(k==='Escape'){sel=null; reach=null; render(); return;}
+  if(lk==='c'){ const ct=sel?cityAtXY(sel.x,sel.y):null; openCity(ct&&ct.owner==='player'?ct:homeCity()); return; }
+  if(lk==='i'){ if(sel) openArmy(sel); else toast('Select an army first.'); return; }
+  if(lk==='f'){ if(sel){sel.done=true; nextArmyAfterRest();} return; }
+  if(lk==='k'){ openKingdom(); return; }
+  if(lk==='h'||k==='?'){ openHelp(); return; }
+  if(lk==='e'||k==='Enter'){ e.preventDefault(); endTurn(); return; }
+});
+$('bEnd').onclick=()=>endTurn();
+$('bKingdom').onclick=()=>{ if(!busy) openKingdom(); };
+$('bHelp').onclick=()=>openHelp();
+$('bMenu').onclick=()=>{ if(!busy) openMenu(); };
+window.addEventListener('resize',()=>{ if(G){ const nd=Math.min(2,window.devicePixelRatio||1); if(nd!==dpr){ setupMapCanvas(); render(); } } });
+
+/* =========================================================
+   SAVE / TITLE / BOOT
+   ========================================================= */
+function saveGame(manual){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(G)); if(manual) toast('Game saved.'); }catch(e){ if(manual) toast('This browser blocked saving.'); } }
+function loadSave(){ try{ const s=localStorage.getItem(SAVE_KEY); return s?JSON.parse(s):null; }catch(e){return null;} }
+function clearSave(){ try{localStorage.removeItem(SAVE_KEY);}catch(e){} }
+function startGame(){ initDerived(); $('title').hidden=true; $('game').hidden=false; sel=null; reach=null; hover=null; busy=false; setupMapCanvas(); render(); }
+function showTitle(){
+  $('game').hidden=true; $('battle').hidden=true; $('title').hidden=false;
+  const s=loadSave(); $('btnContinue').hidden=!(s&&!s.over);
+  if(s) $('btnContinue').textContent=`Continue ${s.lordName}\u2019s campaign (${MONTHS[s.turn%12]}, year ${Math.floor(s.turn/12)+1})`;
+}
+function updateTitleUI(){
+  const d=document.querySelector('input[name=diff]:checked').value;
+  $('customBox').hidden=d!=='custom';
+  $('diffNote').textContent=d==='custom'?'Set your own starting gold, army and economy.':DIFFS[d].note;
+  $('oGold').textContent=(+$('cGold').value).toLocaleString()+' gold';
+  const tr=+$('cTroops').value; $('oTroops').textContent=tr===0?'none \u2014 just you':`${tr} ${tr===1?'company':'companies'}`;
+  const ec=+$('cEcon').value; $('oEcon').textContent=`${ec} \u2014 ${econDesc(ec)}`;
+}
+document.querySelectorAll('input[name=diff]').forEach(r=>r.addEventListener('change',updateTitleUI));
+['cGold','cTroops','cEcon'].forEach(id=>$(id).addEventListener('input',updateTitleUI));
+$('btnStart').onclick=()=>{
+  const d=document.querySelector('input[name=diff]:checked').value;
+  const name=($('tName').value||'').trim()||'Aldric Thorne';
+  newGame({name,diff:d,gold:+$('cGold').value,troops:+$('cTroops').value,econ:+$('cEcon').value,rival:$('cRival').value});
+  startGame(); saveGame(false);
+  setTimeout(()=>{ if(!G) return; choose('Thornhold, early spring',`<p>Your father\u2019s banners hang faded in the hall at Thornhold. Valdor is broken into quarreling cities: free towns that answer to no one, the iron-handed lords of the Iron Pact in the north-east, and the Duskmoor Reavers in the south-east.</p><p>Grow Thornhold, keep your people fed, win the trust of your counselors, and unite the province under your banner.</p><p class="soft">Press H at any time for the full list of controls.</p>`,[{label:'Raise the banner'}]).then(()=>render()); },50);
+};
+$('btnContinue').onclick=()=>{ const s=loadSave(); if(!s) return; G=s; startGame(); log('You return to your campaign.'); render(); };
+try{ const th=localStorage.getItem('valdor-theme'); if(th) document.documentElement.dataset.theme=th; }catch(e){}
+updateTitleUI(); showTitle();
+</script>
+</body>
+</html>
